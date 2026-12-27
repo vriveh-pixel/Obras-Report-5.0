@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ObrasReport">
+<meta name="application-name" content="ObrasReport">
+<meta name="theme-color" content="#0B1623">
+<meta name="description" content="Reportabilidad de actividades de obra — ObrasReport">
+<title>ObrasReport</title>
+
+<!-- PWA: manifiesto e íconos (versión web / iPhone) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="shortcut icon" href="data:image/png;base64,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">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --navy:#0B1623;--navy2:#162032;--navy3:#1E2D42;
+  --blue:#1A6BCC;--blue2:#2481F0;
+  --gold:#F0A500;--gold2:#FFB82E;
+  --green:#22C55E;--red:#EF4444;--orange:#F97316;
+  --gray:#94A3B8;--light:#CBD5E1;--white:#F1F5F9;
+  --card:rgba(30,45,66,0.97);--border:rgba(100,140,200,0.15);
+  --font:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;--display:'Bebas Neue',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:var(--font);background:var(--navy);color:var(--white);min-height:100dvh;overflow-x:hidden;padding-bottom:90px;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 20% 0%,rgba(26,107,204,0.18) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 100%,rgba(240,165,0,0.10) 0%,transparent 60%);pointer-events:none;}
+
+/* HEADER */
+.app-header{position:sticky;top:0;z-index:100;background:rgba(11,22,35,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.app-logo{font-family:var(--display);font-size:21px;letter-spacing:1px;line-height:1;}
+.app-logo span{color:var(--gold);}
+.app-logo small{font-family:var(--mono);font-size:9px;color:var(--gray);display:block;letter-spacing:0;}
+.app-date{font-family:var(--mono);font-size:10px;color:var(--gray);text-align:right;line-height:1.5;}
+.app-date strong{color:var(--gold2);display:block;font-size:11px;}
+
+/* TABS */
+.tabs{display:flex;background:var(--navy2);border-bottom:1px solid var(--border);position:sticky;top:55px;z-index:99;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:68px;padding:8px 4px 6px;text-align:center;font-size:10px;font-weight:700;color:var(--gray);border:none;background:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab .ti{font-size:16px;display:block;margin-bottom:1px;}
+
+/* LAYOUT */
+.content{padding:12px 12px 0;position:relative;z-index:1;}
+.section{display:none;}.section.active{display:block;}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:10px;backdrop-filter:blur(8px);}
+.card-title{font-family:var(--display);font-size:15px;letter-spacing:.5px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+
+/* FORM */
+label{display:block;font-size:10.5px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;margin-top:9px;}
+label:first-child{margin-top:0;}
+input,select,textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--white);font-family:var(--font);font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);background:rgba(36,129,240,0.08);}
+select option{background:var(--navy2);}
+textarea{resize:vertical;min-height:56px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+
+/* BUTTONS */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .18s;width:100%;margin-top:8px;}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-blue{background:var(--blue2);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-ghost{background:transparent;color:var(--gray);border:1px solid var(--border);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:12px;width:auto;margin-top:0;border-radius:6px;}
+.btn:active{transform:scale(.97);}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+.chip{padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;border:1px solid var(--border);color:var(--gray);background:transparent;cursor:pointer;transition:all .15s;}
+.chip.sel{background:var(--blue2);border-color:var(--blue2);color:#fff;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.stat-val{font-family:var(--display);font-size:28px;line-height:1;color:var(--gold);}
+.stat-label{font-size:9.5px;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:3px;}
+
+/* WORKER ITEMS */
+.worker-item{display:flex;align-items:center;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);margin-bottom:5px;gap:8px;}
+.w-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;font-family:var(--display);}
+.w-info{flex:1;min-width:0;}
+.w-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.w-sub{font-size:10.5px;color:var(--gray);margin-top:1px;}
+.w-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.estado-btn{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:var(--font);white-space:nowrap;}
+.ep{background:rgba(34,197,94,0.18);color:#86efac;border:1px solid rgba(34,197,94,0.35);}
+.em{background:rgba(240,165,0,0.18);color:var(--gold2);border:1px solid rgba(240,165,0,0.35);}
+.ea{background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);}
+.el{background:rgba(148,163,184,0.15);color:var(--light);border:1px solid var(--border);}
+.ev{background:rgba(36,129,240,0.18);color:#93c5fd;border:1px solid rgba(36,129,240,0.35);}
+.hh-mini{display:flex;align-items:center;gap:3px;}
+.hh-mini input{width:46px!important;padding:3px 5px!important;font-size:12px!important;text-align:center;border-radius:6px!important;font-family:var(--mono)!important;margin-top:0!important;}
+.hh-mini span{font-size:10px;color:var(--gray);font-weight:700;}
+.icon-btn{background:none;border:none;font-size:16px;cursor:pointer;padding:3px;color:var(--gray);border-radius:5px;line-height:1;}
+.icon-btn:active{color:var(--red);}
+.sec-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gray);margin:12px 0 5px;display:flex;align-items:center;gap:7px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.sec-badge{background:var(--navy3);border:1px solid var(--border);border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700;color:var(--gray);font-family:var(--mono);}
+
+/* ACTIVITY CARDS */
+.act-card{background:rgba(26,107,204,0.10);border:1px solid rgba(26,107,204,0.22);border-left:3px solid var(--blue2);border-radius:9px;padding:10px 11px;margin-bottom:8px;}
+.act-card.paused{border-left-color:var(--orange);background:rgba(249,115,22,0.08);}
+.act-card.done{border-left-color:var(--green);background:rgba(34,197,94,0.08);}
+.act-header{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.act-title{font-size:13px;font-weight:700;}
+.act-sub{font-size:11px;color:var(--gray);margin-top:2px;}
+.act-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.badge{padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--mono);}
+.b-hh{background:rgba(240,165,0,0.2);color:var(--gold2);border:1px solid rgba(240,165,0,0.3);}
+.b-green{background:rgba(34,197,94,0.15);color:#86efac;border:1px solid rgba(34,197,94,0.3);}
+.b-blue{background:rgba(36,129,240,0.15);color:#93c5fd;border:1px solid rgba(36,129,240,0.3);}
+.b-gray{background:rgba(148,163,184,0.12);color:var(--light);border:1px solid var(--border);}
+.b-orange{background:rgba(249,115,22,0.18);color:#fdba74;border:1px solid rgba(249,115,22,0.3);}
+.b-red{background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);}
+.act-actions{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
+.progress-bar{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:7px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;transition:width .3s;}
+
+/* REPORT */
+.report-box{background:rgba(0,0,0,0.45);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:var(--mono);font-size:10.5px;color:var(--light);line-height:1.75;white-space:pre-wrap;word-break:break-word;max-height:360px;overflow-y:auto;}
+.report-box::-webkit-scrollbar{width:3px;}
+.report-box::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:9px 18px;border-radius:24px;font-size:12px;font-weight:700;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:88vw;text-align:center;}
+#toast.show{opacity:1;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--navy2);border:1px solid var(--border);border-radius:16px 16px 0 0;padding:18px 14px 28px;width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;}
+.modal-handle{width:34px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 14px;}
+.modal-title{font-family:var(--display);font-size:19px;color:var(--gold);margin-bottom:12px;}
+
+.sec-title{font-family:var(--display);font-size:22px;letter-spacing:.5px;color:var(--white);margin-bottom:12px;}
+.sec-title span{color:var(--gold);}
+.empty-state{text-align:center;padding:26px 20px;color:var(--gray);}
+.empty-state .ei{font-size:36px;margin-bottom:6px;}
+.empty-state .et{font-size:12px;}
+
+/* ── Íconos de fecha y hora destacados ── */
+input[type="date"],input[type="time"]{color-scheme:dark;min-height:44px;padding-right:8px;cursor:pointer;}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator{
+  opacity:1;cursor:pointer;width:22px;height:22px;padding:6px;margin-left:6px;
+  border-radius:8px;border:1px solid rgba(240,165,0,0.45);
+  background:rgba(240,165,0,0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F0A500' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='16.5' rx='2.5'/%3E%3Cpath d='M3 9.5h18M8 2.5v4M16 2.5v4'/%3E%3Ccircle cx='8' cy='14' r='1' fill='%23F0A500'/%3E%3Ccircle cx='12' cy='14' r='1' fill='%23F0A500'/%3E%3Ccircle cx='16' cy='14' r='1' fill='%23F0A500'/%3E%3C/svg%3E") center/20px 20px no-repeat;
+}
+input[type="time"]::-webkit-calendar-picker-indicator{
+  background:rgba(240,165,0,0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F0A500' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 6.5V12l3.8 2.3'/%3E%3C/svg%3E") center/20px 20px no-repeat;
+}
+
+/* ── Ventanas emergentes centradas, lejos de los botones de Android ── */
+.modal-overlay{align-items:center !important;padding:12px 10px;}
+.modal{border-radius:16px !important;max-height:84dvh !important;padding:18px 14px 22px !important;position:relative;
+  box-shadow:0 18px 50px rgba(0,0,0,0.55);}
+.modal-handle{display:none !important;}
+.modal-title{padding-right:46px;}
+.modal-xbar{position:sticky;top:0;height:0;z-index:6;display:flex;justify-content:flex-end;}
+.modal-x{width:38px;height:38px;margin-top:-6px;margin-right:-4px;border-radius:50%;border:1px solid var(--border);
+  background:var(--navy3,#1E2D42);color:var(--white);font-size:18px;font-weight:700;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.4);}
+.modal-x:active{transform:scale(0.92);}
+
+.app-credit{text-align:center;font-size:10px;color:var(--gray);opacity:.55;padding:18px 0 22px;letter-spacing:.3px;}
+
+#toast{white-space:normal !important;line-height:1.35;}
+</style>
+<script>
+</script>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">Obras<span>Report</span><small>v5.0.2 — Reportabilidad de Obras</small></div>
+  <div class="app-date"><strong id="hdr-date">--</strong><span id="hdr-time">--:--</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showTab('tc')"><span class="ti">⚙️</span>Config</button>
+  <button class="tab" onclick="showTab('tw')"><span class="ti">👷</span>Personal</button>
+  <button class="tab" onclick="showTab('ta')"><span class="ti">🔨</span>Actividades</button>
+  <button class="tab" onclick="showTab('tr')"><span class="ti">📋</span>Reporte</button>
+</nav>
+
+<div id="toast"></div>
+
+<div class="content">
+
+<!-- ════════════════════════════════ CONFIG ════════════════════════════════ -->
+<section class="section active" id="tc">
+  <div class="sec-title">Configuración <span>del Proyecto</span></div>
+
+  <div class="card">
+    <div class="card-title">🏗️ Datos Permanentes del Proyecto</div>
+    <label>Nombre del Proyecto</label>
+    <input id="cfg-proyecto" type="text" placeholder="Ej: Obras Misceláneas Centinela">
+    <label>Código / N° Proyecto</label>
+    <input id="cfg-codigo" type="text" placeholder="Ej: PJ.0042">
+    <label>Empresa Contratista</label>
+    <input id="cfg-empresa" type="text" placeholder="Nombre de la empresa">
+    <label>Mandante / Cliente</label>
+    <input id="cfg-mandante" type="text" placeholder="Ej: Minera Centinela">
+  </div>
+  <div class="card">
+    <div class="card-title">👷 Cuadrilla</div>
+    <div class="row2">
+      <div>
+        <label>Nombre Cuadrilla</label>
+        <input id="cfg-cuadrilla" type="text" placeholder="Ej: Cuadrilla Norte, C1...">
+      </div>
+      <div>
+        <label>Disciplina</label>
+        <select id="cfg-disciplina">
+          <option value="Movimiento de Tierra">Movimiento de Tierra</option>
+          <option value="OOCC">OOCC</option>
+          <option value="Carpintería">Carpintería</option>
+          <option value="Enfierradura">Enfierradura</option>
+          <option value="Soldadura">Soldadura</option>
+          <option value="Eléctricos">Eléctricos</option>
+          <option value="Mantención">Mantención</option>
+          <option value="Montaje">Montaje</option>
+          <option value="Ingeniería">Ingeniería</option>
+          <option value="Topografía">Topografía</option>
+          <option value="Calidad">Calidad</option>
+          <option value="Administración">Administración</option>
+          <option value="Andamios">Andamios</option>
+          <option value="Agotamiento de Aguas">Agotamiento de Aguas</option>
+          <option value="Otros">Otros</option>
+        </select>
+      </div>
+    </div>
+    <label>Nombre Capataz</label>
+    <input id="cfg-capataz" type="text" placeholder="Nombre completo">
+
+    <label>Turno</label>
+    <select id="cfg-turno">
+      <option value="Día 07:00–19:00">☀️ Día — 07:00 a 19:00</option>
+      <option value="Turno A 07:00–19:00">🅐 Turno A — 07:00 a 19:00</option>
+      <option value="Turno B 07:00–19:00">🅑 Turno B — 07:00 a 19:00</option>
+      <option value="Noche 19:00–07:00">🌙 Noche — 19:00 a 07:00</option>
+      <option value="Jornada Normal">📋 Jornada Normal</option>
+    </select>
+  </div>
+  <div class="card">
+    <div class="card-title">📝 Observaciones del Día</div>
+    <input id="cfg-fecha" type="hidden">
+    <div id="dia-info" style="font-size:12px;color:var(--gray);margin-bottom:6px;line-height:1.5"></div>
+    <label>Observaciones Generales del Día</label>
+    <textarea id="cfg-obs" placeholder="Incidentes, visitas, condiciones especiales..."></textarea>
+  </div>
+  <div class="card">
+    <div class="card-title">🌐 Plataforma Madre</div>
+    <input id="cfg-url-madre" type="hidden">
+    <div id="conn-status" style="font-size:12px;color:var(--gray);line-height:1.5;">Conexión configurada automáticamente.</div>
+    <div class="envio-status" style="font-size:12px;line-height:1.5;margin-top:4px"></div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="testConexion()">🔗 Probar Conexión</button>
+  </div>
+  <button class="btn btn-gold" onclick="saveConfig()">💾 Guardar Configuración</button>
+  <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:8px;">Los datos del proyecto y cuadrilla se guardan permanentemente.</p>
+</section>
+
+<!-- ════════════════════════════════ PERSONAL ════════════════════════════════ -->
+<section class="section" id="tw" style="display:none">
+  <div class="sec-title">Personal <span>Cuadrilla</span></div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" id="st-total">0</div>
+      <div class="stat-label">Nómina</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="st-pres" style="color:var(--green)">0</div>
+      <div class="stat-label">Presentes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="st-hh" style="font-size:22px">0</div>
+      <div class="stat-label">HH Día</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:7px;margin-bottom:10px;">
+    <button class="btn btn-blue btn-sm" style="flex:1" onclick="openModal('modal-add-worker')">➕ Agregar trabajador</button>
+  </div>
+
+
+  <canvas id="asis-canvas" style="display:none"></canvas>
+
+  <button class="btn btn-green" onclick="pedirFechaAsistencia()" style="margin-bottom:10px">📋 Copiar y Enviar Asistencia</button>
+
+  <div id="workers-list"><div class="empty-state"><div class="ei">👷</div><div class="et">Nómina vacía</div></div></div>
+</section>
+
+<!-- ════════════════════════════════ ACTIVIDADES ════════════════════════════════ -->
+<section class="section" id="ta" style="display:none">
+  <div class="sec-title">Actividades <span>del Día</span></div>
+  <div id="hh-balance" style="margin-bottom:10px;"></div>
+  <button class="btn btn-gold" onclick="openModal('modal-add-act')">➕ Nueva Actividad</button>
+  <div id="activities-list" style="margin-top:10px;">
+    <div class="empty-state"><div class="ei">🔨</div><div class="et">Sin actividades registradas</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ REPORTE ════════════════════════════════ -->
+<section class="section" id="tr" style="display:none">
+  <div class="sec-title">Reporte <span>Final</span></div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" id="rpt-acts" style="color:var(--blue2)">0</div>
+      <div class="stat-label">Actividades</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="rpt-hh">0</div>
+      <div class="stat-label">HH Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="rpt-pres" style="color:var(--green)">0</div>
+      <div class="stat-label">Presentes</div>
+    </div>
+  </div>
+  <label>Formato del Reporte</label>
+  <div class="chips" id="fmt-chips" style="margin-bottom:10px">
+    <button class="chip sel" onclick="selFormato(this,'detallado')">📋 Texto</button>
+  </div>
+
+  <canvas id="report-canvas" style="display:none"></canvas>
+
+  <button class="btn btn-green" onclick="intentarEnviarReporte()">📋 Copiar Reporte + Enviar Plataforma</button>
+  <div class="envio-status" style="font-size:12px;line-height:1.5;margin-top:6px"></div>
+
+  <button class="btn btn-red" onclick="resetDay()" style="margin-top:6px">🗑️ Cerrar Día (nueva jornada)</button>
+</section>
+<div class="app-credit">Aplicación creada por Victor Rivera</div>
+</div>
+
+<!-- ════════════ MODAL: AGREGAR TRABAJADOR ════════════ -->
+<div class="modal-overlay" id="modal-add-worker">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">➕ Agregar a Nómina</div>
+    <label>RUT</label>
+    <input id="w-rut" type="text" placeholder="12.345.678-9" maxlength="12">
+    <label>Nombre Completo</label>
+    <input id="w-nombre" type="text" placeholder="Apellido Apellido, Nombre">
+    <div class="row2">
+      <div>
+        <label>Cargo</label>
+        <select id="w-cargo">
+          <option value="Capataz">Capataz</option>
+          <option value="Operario" selected>Operario</option>
+          <option value="Oficial">Oficial</option>
+          <option value="Ayudante">Ayudante</option>
+          <option value="M1">M1</option>
+          <option value="M2">M2</option>
+          <option value="MM">MM</option>
+          <option value="Op. Equipos">Op. Equipos</option>
+          <option value="Electricista">Electricista</option>
+          <option value="Carpintero">Carpintero</option>
+          <option value="Enfierrador">Enfierrador</option>
+          <option value="Soldador">Soldador</option>
+          <option value="Gasfíter">Gasfíter</option>
+          <option value="Topógrafo">Topógrafo</option>
+          <option value="Estructurero">Estructurero</option>
+          <option value="Montajista">Montajista</option>
+          <option value="Op. Maquinaria">Operador Maquinaria</option>
+          <option value="Op. Aljibe">Operador Aljibe</option>
+          <option value="Op. Mixer">Operador Mixer</option>
+          <option value="Op. Tolva">Operador Tolva</option>
+          <option value="Alarife">Alarife</option>
+          <option value="Supervisor">Supervisor</option>
+          <option value="Jefe de Terreno">Jefe de Terreno</option>
+          <option value="Administrativo">Administrativo</option>
+        </select>
+      </div>
+      <div>
+        <label>HH Jornada</label>
+        <input id="w-hh" type="number" value="12" min="1" max="24">
+      </div>
+    </div>
+    <label>Zona Asignada</label>
+    <select id="w-zona">
+      <option value="Zona 1">Zona 1</option>
+      <option value="Zona 2">Zona 2</option>
+      <option value="Zona 3">Zona 3</option>
+    </select>
+    <label>Postura</label>
+    <select id="w-postura-sel" onchange="onPosturaSel(this.value)">
+      <option value="">— Seleccionar —</option>
+      <option>Casa de Maquinas</option>
+      <option>Muro Guía Aguas Arriba</option>
+      <option>Muro Guía Aguas Abajo</option>
+      <option>Compuertas</option>
+      <option>Disipador</option>
+      <option>Talleres</option>
+      <option>Taller de Enfierradura 1</option>
+      <option>Taller de Enfierradura 2</option>
+      <option>Taller de Enfierradura 3</option>
+      <option>Planta de Hormigón</option>
+      <option>Planta de Áridos</option>
+      <option>Campamento</option>
+      <option>Campamento Policial</option>
+      <option>Camino Principal</option>
+      <option>Camino Zona 2</option>
+      <option>Camino Zona 3</option>
+      <option>Oficinas</option>
+      <option>Instalaciones Zona 3</option>
+      <option>Botadero 2A</option>
+      <option>Botadero 2B</option>
+      <option>Botadero 1</option>
+      <option>Botadero 3</option>
+      <option value="__otro__">Otra (ingresar manual)...</option>
+    </select>
+    <input id="w-postura" type="text" placeholder="Escribe la postura..." style="display:none;margin-top:6px">
+    <button class="btn btn-blue" onclick="addWorker()">✅ Agregar a la nómina</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-add-worker')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: AGREGAR ACTIVIDAD ════════════ -->
+<div class="modal-overlay" id="modal-add-act">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-act-title">🔨 Nueva Actividad</div>
+    <input id="act-edit-id" type="hidden" value="">
+
+    <label>Frente de Trabajo (Postura)</label>
+    <select id="a-frente-sel" onchange="onFrenteSel(this.value)">
+      <option value="">— Seleccionar postura —</option>
+      <option>Casa de Maquinas</option>
+      <option>Muro Guía Aguas Arriba</option>
+      <option>Muro Guía Aguas Abajo</option>
+      <option>Compuertas</option>
+      <option>Disipador</option>
+      <option>Talleres</option>
+      <option>Taller de Enfierradura 1</option>
+      <option>Taller de Enfierradura 2</option>
+      <option>Taller de Enfierradura 3</option>
+      <option>Planta de Hormigón</option>
+      <option>Planta de Áridos</option>
+      <option>Campamento</option>
+      <option>Campamento Policial</option>
+      <option>Camino Principal</option>
+      <option>Camino Zona 2</option>
+      <option>Camino Zona 3</option>
+      <option>Oficinas</option>
+      <option>Instalaciones Zona 3</option>
+      <option>Botadero 2A</option>
+      <option>Botadero 2B</option>
+      <option>Botadero 1</option>
+      <option>Botadero 3</option>
+      <option value="__otro__">Otro (ingresar manual)...</option>
+    </select>
+    <input id="a-frente" type="text" placeholder="Escribe el frente..." style="display:none;margin-top:6px">
+
+    <label>Actividad</label>
+    <select id="a-act-sel" onchange="onActSel(this.value)">
+      <option value="">— Seleccionar —</option>
+      <option>Hormigonado</option>
+      <option>Excavación</option>
+      <option>Descimbre</option>
+      <option>Encofrado</option>
+      <option>Tratamiento de Junta</option>
+      <option>Traslado de Material</option>
+      <option>Armadura</option>
+      <option>Pulido</option>
+      <option>Limpieza</option>
+      <option>Mantención</option>
+      <option>Instalación</option>
+      <option>Desarme</option>
+      <option>Modificación</option>
+      <option>Traslado</option>
+      <option>Elevación</option>
+      <option value="__otro__">Otra (ingresar manual)...</option>
+    </select>
+    <input id="a-act-manual" type="text" placeholder="Escribe la actividad..." style="display:none;margin-top:6px">
+
+    <label>Elemento</label>
+    <select id="a-elem-sel" onchange="onElemSel(this.value)">
+      <option value="">— Seleccionar —</option>
+      <option>Losa</option>
+      <option>Viga</option>
+      <option>Radier</option>
+      <option>Emplantillado</option>
+      <option>Muro</option>
+      <option>Zanja</option>
+      <option>Integral</option>
+      <option>Vegetal</option>
+      <option>Clasificado</option>
+      <option>Sello</option>
+      <option>Excavación</option>
+      <option>Cuerpo de Andamio</option>
+      <option>Pasarela Peatonal</option>
+      <option>Torre Fija</option>
+      <option>Torre Móvil</option>
+      <option>Colgante</option>
+      <option>Voladizo</option>
+      <option>Torre Fachada</option>
+      <option>Pilar</option>
+      <option value="__otro__">Otro (ingresar manual)...</option>
+    </select>
+    <input id="a-elem-manual" type="text" placeholder="Escribe el elemento..." style="display:none;margin-top:6px">
+
+    <label>Descripción de la Actividad</label>
+    <textarea id="a-desc" rows="2" placeholder="Detalle del trabajo..."></textarea>
+
+    <label>Categoría</label>
+    <div class="chips" id="cat-chips">
+      <button class="chip sel" onclick="selChip(this,'cat')">Movimiento de Tierra</button>
+      <button class="chip" onclick="selChip(this,'cat')">OOCC</button>
+      <button class="chip" onclick="selChip(this,'cat')">Carpintería</button>
+      <button class="chip" onclick="selChip(this,'cat')">Enfierradura</button>
+      <button class="chip" onclick="selChip(this,'cat')">Soldadura</button>
+      <button class="chip" onclick="selChip(this,'cat')">Eléctricos</button>
+      <button class="chip" onclick="selChip(this,'cat')">Mantención</button>
+      <button class="chip" onclick="selChip(this,'cat')">Montaje</button>
+      <button class="chip" onclick="selChip(this,'cat')">Ingeniería</button>
+      <button class="chip" onclick="selChip(this,'cat')">Topografía</button>
+      <button class="chip" onclick="selChip(this,'cat')">Calidad</button>
+      <button class="chip" onclick="selChip(this,'cat')">Administración</button>
+      <button class="chip" onclick="selChip(this,'cat')">Andamios</button>
+      <button class="chip" onclick="selChip(this,'cat')">Agotamiento de Aguas</button>
+      <button class="chip" onclick="selChip(this,'cat')">Otros</button>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>Hora Inicio</label>
+        <input id="a-inicio" type="time" value="07:00">
+      </div>
+      <div>
+        <label>Hora Término</label>
+        <input id="a-termino" type="time" value="">
+      </div>
+    </div>
+
+    <label>N° Trabajadores asignados (al inicio)</label>
+    <input id="a-ntrab" type="number" min="0" placeholder="0" oninput="calcHH()">
+    <small id="a-mov-info" style="font-size:10.5px;color:var(--gray);margin-top:3px;display:block;">Si durante el día cambia el personal, usa el botón 👥 Mover en la actividad.</small>
+    <small id="a-hh-calc" style="font-size:11px;color:var(--gold2);margin-top:3px;display:block;font-family:var(--mono);">HH calculadas: —</small>
+
+    <label>Avance</label>
+    <div><label style="font-size:9.5px">Unidad de medida</label>
+      <select id="a-unidad" onchange="calcAvance()">
+        <option value="">— Seleccionar —</option>
+        <option value="m³">m³ · Metro cúbico</option>
+        <option value="m²">m² · Metro cuadrado</option>
+        <option value="ml">ml · Metro lineal</option>
+        <option value="un">un · Unidad</option>
+        <option value="kg">kg · Kilogramo</option>
+        <option value="ton">ton · Tonelada</option>
+        <option value="gl">gl · Global</option>
+        <option value="cuerpos">cuerpos · Cuerpo de Andamio</option>
+        <option value="%">% · Porcentaje</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <div><label style="font-size:9.5px">Cantidad planificada</label><input id="a-plan-cant" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div><label style="font-size:9.5px">Real avanzado</label><input id="a-real-cant" type="number" min="0" step="0.01" placeholder="0"></div>
+    </div>
+    <small id="a-avance-pct" style="font-size:11px;color:var(--green);margin-top:3px;display:block;font-family:var(--mono);">Avance: —</small>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+      <div><label style="font-size:9.5px">Tramo 1</label><input id="a-tramo1" type="text" placeholder="—"></div>
+      <div><label style="font-size:9.5px">Tramo 2</label><input id="a-tramo2" type="text" placeholder="—"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <div><label style="font-size:9.5px">Eje 1</label><input id="a-eje1" type="text" placeholder="—"></div>
+      <div><label style="font-size:9.5px">Eje 2</label><input id="a-eje2" type="text" placeholder="—"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <div><label style="font-size:9.5px">Cota 1</label><input id="a-cota1" type="text" placeholder="—"></div>
+      <div><label style="font-size:9.5px">Cota 2</label><input id="a-cota2" type="text" placeholder="—"></div>
+    </div>
+
+    <label>Observaciones</label>
+    <textarea id="a-obs" rows="2" placeholder="Equipos, materiales, incidentes..."></textarea>
+
+    <button class="btn btn-gold" onclick="saveActivity()">✅ Guardar Actividad</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-add-act')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: MOVER PERSONAL ════════════ -->
+<div class="modal-overlay" id="modal-mover">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">👥 Mover Personal</div>
+    <input id="mover-src-id" type="hidden">
+    <div id="mover-info" style="font-size:12px;color:var(--gray);margin-bottom:6px;"></div>
+    <label>Cantidad de trabajadores a mover</label>
+    <input id="mover-n" type="number" min="1" placeholder="0">
+    <label>Hora del cambio</label>
+    <input id="mover-hora" type="time">
+    <label>Destino</label>
+    <select id="mover-dest"></select>
+    <small style="font-size:10.5px;color:var(--gray);margin-top:3px;display:block;">Las HH de ambas actividades se recalculan automáticamente desde la hora del cambio.</small>
+    <button class="btn btn-blue" onclick="saveMover()" style="margin-top:12px">👥 Confirmar Movimiento</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-mover')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: REANUDAR ════════════ -->
+<div class="modal-overlay" id="modal-reanudar">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">▶️ Reanudar Actividad</div>
+    <input id="reanudar-act-id" type="hidden">
+    <div id="reanudar-info" style="font-size:12px;color:var(--gray);margin-bottom:6px;"></div>
+    <label>Hora de reanudación</label>
+    <input id="reanudar-hora" type="time">
+    <button class="btn btn-blue" onclick="saveReanudar()" style="margin-top:12px">▶️ Confirmar Reanudación</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-reanudar')">Cancelar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-terminar">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✅ Terminar Actividad</div>
+    <input id="terminar-act-id" type="hidden">
+    <div id="terminar-info" style="font-size:12px;color:var(--gray);margin-bottom:6px;"></div>
+    <label>Hora real de término</label>
+    <input id="terminar-hora" type="time">
+    <div style="font-size:11.5px;color:var(--gray);margin-top:6px;line-height:1.45">Si la actividad terminó antes, ingresa la hora real. Desde esa hora los trabajadores quedan disponibles para otras actividades.</div>
+    <button class="btn btn-green" onclick="saveTerminar()" style="margin-top:12px">✅ Confirmar Término</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-terminar')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: CONFIRMAR FECHA ════════════ -->
+<div class="modal-overlay" id="modal-fecha-envio">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📅 Datos de la Jornada</div>
+    <div id="fecha-envio-aviso" style="font-size:12px;color:var(--gray);margin-bottom:6px;">Confirma la fecha y el clima de la jornada antes de enviar.</div>
+    <label>Fecha de la jornada</label>
+    <input id="fecha-envio" type="date">
+    <label>Condición climática</label>
+    <div class="chips" id="clima-envio-chips">
+      <button class="chip" onclick="selClimaEnvio(this)">☀️ Despejado</button>
+      <button class="chip" onclick="selClimaEnvio(this)">🌤️ Parcial</button>
+      <button class="chip" onclick="selClimaEnvio(this)">🌧️ Lluvia</button>
+      <button class="chip" onclick="selClimaEnvio(this)">🌩️ Tormenta</button>
+      <button class="chip" onclick="selClimaEnvio(this)">🌬️ Viento</button>
+      <button class="chip" onclick="selClimaEnvio(this)">🌫️ Neblina</button>
+    </div>
+    <button class="btn btn-green" id="btn-confirmar-fecha" onclick="confirmarFechaEnvio()" style="margin-top:12px">✅ Confirmar y Enviar</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-fecha-envio')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: RECTIFICAR ════════════ -->
+<div class="modal-overlay" id="modal-rectificar">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⛔ Rectificar antes de enviar</div>
+    <div style="font-size:12px;color:var(--gray);margin-bottom:8px;">El reporte no se puede enviar mientras existan estas diferencias:</div>
+    <div id="rectificar-lista"></div>
+    <button class="btn btn-gold" onclick="closeModal('modal-rectificar');showTab('ta')" style="margin-top:12px">🔨 Ir a Actividades</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-rectificar');showTab('tw')">👷 Ir a Personal</button>
+  </div>
+</div>
+
+<!-- ════════════ MODAL: PAUSA ════════════ -->
+<div class="modal-overlay" id="modal-pausa">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⏸️ Registrar Pausa</div>
+    <input id="pausa-act-id" type="hidden">
+    <div style="background:rgba(240,165,0,.12);border-left:3px solid var(--accent,#F0A500);border-radius:8px;padding:9px 11px;margin:4px 0 10px;font-size:12.5px;line-height:1.45;color:var(--text,#E2E8F0)">🍽️ <b>No registres pausa por la hora de almuerzo.</b> El horario de 13:00 a 14:00 se descuenta automáticamente de las HH.</div>
+    <label>Hora de Pausa</label>
+    <input id="pausa-hora" type="time">
+    <label>Causa de la Pausa</label>
+    <div class="chips" id="pausa-chips">
+      <button class="chip sel" onclick="selChip(this,'pausa')">Espera material</button>
+      <button class="chip" onclick="selChip(this,'pausa')">Falla equipo</button>
+      <button class="chip" onclick="selChip(this,'pausa')">Condición climática</button>
+      <button class="chip" onclick="selChip(this,'pausa')">Instrucción seguridad</button>
+      <button class="chip" onclick="selChip(this,'pausa')">Sin frente</button>
+      <button class="chip" onclick="selChip(this,'pausa')">Otro</button>
+    </div>
+    <label>Descripción (opcional)</label>
+    <input id="pausa-desc" type="text" placeholder="Detalle de la causa...">
+    <button class="btn btn-orange" onclick="savePausa()">⏸️ Registrar Pausa</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-pausa')">Cancelar</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// STORAGE — usa localStorage con respaldo en sessionStorage
+// ══════════════════════════════════════════════════
+const DB = {
+  // Datos permanentes (proyecto, nómina)
+  ROSTER: 'or_roster_v2',
+  CONFIG_PERM: 'or_config_perm_v2',
+  // Datos diarios (se resetean al cerrar jornada)
+  CONFIG_DAY: 'or_config_day_v2',
+  DAILY: 'or_daily_v2',
+  ACTIVITIES: 'or_activities_v2',
+};
+
+function dbSet(key, val) {
+  const s = JSON.stringify(val);
+  try { localStorage.setItem(key, s); } catch(e) {}
+  try { sessionStorage.setItem(key, s); } catch(e) {}
+}
+function dbGet(key, def) {
+  let s = null;
+  try { s = localStorage.getItem(key); } catch(e) {}
+  if (!s) { try { s = sessionStorage.getItem(key); } catch(e) {} }
+  try { return s ? JSON.parse(s) : def; } catch(e) { return def; }
+}
+
+// ══ STATE ══
+let roster     = dbGet(DB.ROSTER, []);
+let cfgPerm    = dbGet(DB.CONFIG_PERM, {});
+let cfgDay     = dbGet(DB.CONFIG_DAY, {});
+let daily      = dbGet(DB.DAILY, {});
+let activities = dbGet(DB.ACTIVITIES, []);
+let curClima   = cfgDay.clima || 'Despejado';
+let curCat     = 'Movimiento de Tierra';
+let curPausa   = 'Espera material';
+
+// Ensure every roster member has a daily entry
+function ensureDailyEntries() {
+  roster.forEach(w => {
+    if (!daily[w.id]) daily[w.id] = { estado:'Presente', hh: w.hhDefault };
+  });
+}
+
+// ══ INIT ══
+// ══════════════════════════════════════════════════════════════════
+// CONTROL DE CONEXIÓN CON LA PLATAFORMA MADRE
+// · Cuenta JORNADAS con intentos fallidos (no días calendario):
+//   los días que la app no se abre no cuentan.
+// · Al lograr conexión, el contador vuelve a cero.
+// · Con 5 jornadas fallidas, la app se bloquea hasta reconectarse.
+// · Interruptor remoto: si la Plataforma responde activo:false, se bloquea.
+// ══════════════════════════════════════════════════════════════════
+const LIMITE_JORNADAS_SIN_CONEXION = 5;
+const KEY_CONN = 'or_conexion_v1';
+
+function connEstado() {
+  try { return JSON.parse(localStorage.getItem(KEY_CONN)) || { diasFallidos: [], ultimoOK: '', desactivada: false }; }
+  catch(e) { return { diasFallidos: [], ultimoOK: '', desactivada: false }; }
+}
+function connGuardar(s) { try { localStorage.setItem(KEY_CONN, JSON.stringify(s)); } catch(e) {} }
+
+function registrarConexionOK(activo) {
+  const s = connEstado();
+  s.diasFallidos = [];
+  s.ultimoOK = new Date().toLocaleString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  if (activo === false) s.desactivada = true;
+  else if (activo === true) s.desactivada = false;
+  connGuardar(s);
+  evaluarBloqueo();
+}
+function registrarConexionFallida() {
+  const s = connEstado();
+  const hoy = hoyISO();
+  if (s.diasFallidos.indexOf(hoy) < 0) s.diasFallidos.push(hoy);
+  connGuardar(s);
+  const n = s.diasFallidos.length;
+  if (n >= 3 && n < LIMITE_JORNADAS_SIN_CONEXION) {
+    toast('⚠️ '+n+' de '+LIMITE_JORNADAS_SIN_CONEXION+' jornadas sin conexión. Conéctate a internet.','var(--gold)');
+  }
+  evaluarBloqueo();
+}
+
+// Verifica conexión: primero lee la respuesta (para el interruptor);
+// si eso falla, prueba conectividad básica para no castigar errores de lectura.
+function verificarConexion(cb) {
+  const url = URL_PLATAFORMA_MADRE + '?action=ping&t=' + Date.now();
+  fetch(url, { method:'GET', redirect:'follow' })
+    .then(r => r.json())
+    .then(d => { registrarConexionOK(d && d.ok === true ? d.activo : undefined); cb && cb(true); setTimeout(reintentarPendiente, 1500); })
+    .catch(() => {
+      fetch(url, { method:'GET', mode:'no-cors' })
+        .then(() => { registrarConexionOK(undefined); cb && cb(true); setTimeout(reintentarPendiente, 1500); })
+        .catch(() => { registrarConexionFallida(); cb && cb(false); });
+    });
+}
+
+function evaluarBloqueo() {
+  const s = connEstado();
+  const n = s.diasFallidos.length;
+  // Estado visible en Config
+  const st = document.getElementById('conn-status');
+  if (st) {
+    st.innerHTML = (s.ultimoOK ? '🟢 Última conexión: <b>'+s.ultimoOK+'</b>' : '⚪ Aún sin conexión registrada')
+      + (n ? '<br><span style="color:var(--gold)">⚠️ Jornadas sin conexión: '+n+' de '+LIMITE_JORNADAS_SIN_CONEXION+'</span>' : '');
+  }
+  let motivo = '';
+  if (s.desactivada) motivo = 'Servicio desactivado por el administrador.';
+  else if (n >= LIMITE_JORNADAS_SIN_CONEXION) motivo = 'Sin comunicación con la Plataforma Madre durante '+n+' jornadas.';
+  mostrarPantallaBloqueo(motivo);
+}
+
+function mostrarPantallaBloqueo(motivo) {
+  let ov = document.getElementById('bloqueo-app');
+  if (!motivo) { if (ov) ov.style.display = 'none'; return; }
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'bloqueo-app';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0B1623;color:#F1F5F9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:Arial,sans-serif;';
+    ov.addEventListener('click', function(e){
+      if (e.target.id !== 'btn-reintentar') toast('⛔ ObrasReport está bloqueado. No es posible registrar información.','var(--red)');
+    });
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML = '<div style="font-size:54px;margin-bottom:12px">⛔</div>'
+    + '<div style="font-size:20px;font-weight:900;color:#EF4444;margin-bottom:8px">ObrasReport bloqueado</div>'
+    + '<div style="font-size:14px;color:#CBD5E1;margin-bottom:6px">'+motivo+'</div>'
+    + '<div style="font-size:12px;color:#94A3B8;margin-bottom:22px">Conéctate a internet y presiona Reintentar. Si el problema persiste, contacta al administrador.</div>'
+    + '<button id="btn-reintentar" style="padding:12px 22px;border-radius:10px;border:none;background:#2481F0;color:#fff;font-weight:700;font-size:14px">🔄 Reintentar conexión</button>';
+  document.getElementById('btn-reintentar').onclick = function(ev){
+    ev.stopPropagation();
+    this.textContent = '⏳ Verificando...';
+    verificarConexion(function(ok){ if (!ok) toast('❌ Sin conexión con la Plataforma Madre','var(--red)'); });
+  };
+  ov.style.display = 'flex';
+}
+
+window.onload = () => {
+  document.getElementById('cfg-fecha').value = cfgDay.fecha || hoyISO();
+  evaluarBloqueo();
+  verificarConexion();
+  setInterval(verificarConexion, 30*60*1000);
+  window.addEventListener('online', () => setTimeout(reintentarPendiente, 3000));
+  setTimeout(renderEstadoEnvio, 500);
+  updateClock();
+  setInterval(updateClock, 1000);
+  restoreConfig();
+  renderDiaInfo();
+  ensureDailyEntries();
+  renderAll();
+};
+
+const DIAS_ES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MESES_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+// Formato simple: "Viernes 19 de Junio, 2026"
+function fechaSimple(d) {
+  return DIAS_ES[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES_ES[d.getMonth()] + ', ' + d.getFullYear();
+}
+// Formato hora simple: "07:00"
+function horaSimple(t) { return t || '—'; }
+// Rango de horario: "07:00 a 13:00"
+function rangoHorario(inicio, termino) {
+  if (!inicio) return '—';
+  return termino ? (inicio + ' a ' + termino) : (inicio + ' a en curso');
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('hdr-date').textContent = fechaSimple(now);
+  document.getElementById('hdr-time').textContent =
+    now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ══ CONFIG ══
+function restoreConfig() {
+  // Permanent project config
+  cfgPerm.urlMadre = URL_PLATAFORMA_MADRE;
+  document.getElementById('cfg-url-madre').value = URL_PLATAFORMA_MADRE;
+  ['proyecto','codigo','empresa','mandante','capataz'].forEach(k => {
+    const el = document.getElementById('cfg-'+k);
+    if (el && cfgPerm[k]) el.value = cfgPerm[k];
+  });
+  ['cuadrilla','disciplina','turno'].forEach(k => {
+    const el = document.getElementById('cfg-'+k);
+    if (el && cfgPerm[k]) el.value = cfgPerm[k];
+  });
+  // Daily config
+  if (cfgDay.fecha) document.getElementById('cfg-fecha').value = cfgDay.fecha;
+  if (cfgDay.obs)   document.getElementById('cfg-obs').value   = cfgDay.obs;
+  // Clima chip
+  if (cfgDay.clima) {
+    document.querySelectorAll('#clima-chips .chip').forEach(c => {
+      c.classList.toggle('sel', c.textContent.includes(cfgDay.clima.replace(/[^\w\sáéíóúñ]/gi,'').trim()));
+    });
+  }
+}
+
+function saveConfig() {
+  // Permanent (project + crew)
+  const discActivas = [];
+  cfgPerm = {
+    proyecto:   document.getElementById('cfg-proyecto').value,
+    codigo:     document.getElementById('cfg-codigo').value,
+    empresa:    document.getElementById('cfg-empresa').value,
+    mandante:   document.getElementById('cfg-mandante').value,
+    capataz:    document.getElementById('cfg-capataz').value,
+    cuadrilla:  document.getElementById('cfg-cuadrilla').value,
+    disciplina: document.getElementById('cfg-disciplina').value,
+    turno:      document.getElementById('cfg-turno').value,
+    urlMadre:   URL_PLATAFORMA_MADRE,
+    disciplinas: discActivas,
+  };
+  // Daily
+  cfgDay = Object.assign({}, cfgDay, { obs: document.getElementById('cfg-obs').value });
+  dbSet(DB.CONFIG_PERM, cfgPerm);
+  dbSet(DB.CONFIG_DAY,  cfgDay);
+  toast('💾 Configuración guardada');
+}
+
+// ══ TABS ══
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s=>{
+    s.classList.remove('active');
+    s.style.display='none';
+  });
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  target.style.display='block';
+  const idx = ['tc','tw','ta','tr'].indexOf(id);
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+  if (id==='tr') updateReportStats();
+  if (id==='ta') renderActivitiesList();
+}
+
+// ══ CHIPS ══
+function selChip(el, group) {
+  document.querySelectorAll(`[onclick*="'${group}'"]`).forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const txt = el.textContent.trim();
+  if (group==='clima') { curClima = txt.replace(/[^\w\sáéíóúñü]/gi,'').trim(); }
+  if (group==='cat')   curCat   = txt;
+  if (group==='pausa') curPausa = txt;
+}
+
+// ══ MODAL ══
+function openModal(id) {
+  const ov = document.getElementById(id);
+  const m  = ov && ov.querySelector('.modal');
+  if (m && !m.querySelector('.modal-xbar')) {
+    const bar = document.createElement('div');
+    bar.className = 'modal-xbar';
+    bar.innerHTML = '<button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal(\''+id+'\')">✕</button>';
+    m.insertBefore(bar, m.firstChild);
+  }
+  if (m) m.scrollTop = 0;
+  ov.classList.add('open');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+// ══ TOAST ══
+var _toastT=null;
+function toast(msg, color, ms) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.background = color||'var(--green)';
+  t.classList.add('show'); clearTimeout(_toastT);
+  _toastT = setTimeout(()=>t.classList.remove('show'), ms || (msg.length>60 ? 5000 : 2500));
+}
+
+// ══ RENDER ALL ══
+function renderAll() {
+  renderWorkersList();
+  renderActivitiesList();
+  updateStats();
+}
+
+// ══ WORKERS ══
+const AVCOLORS = [
+  {bg:'#1565C0',c:'#90CAF9'},{bg:'#6A1B9A',c:'#CE93D8'},
+  {bg:'#1B5E20',c:'#A5D6A7'},{bg:'#E65100',c:'#FFCC80'},
+  {bg:'#37474F',c:'#B0BEC5'},{bg:'#880E4F',c:'#F48FB1'},
+  {bg:'#004D40',c:'#80CBC4'},{bg:'#BF360C',c:'#FFCCBC'},
+];
+const EICONS = {Presente:'✅',Permiso:'🟡',Ausente:'🔴',Licencia:'🩺',Vacaciones:'🏖️'};
+const ECLS   = {Presente:'ep',Permiso:'em',Ausente:'ea',Licencia:'el',Vacaciones:'ev'};
+const ECYCLE = ['Presente','Permiso','Ausente','Licencia','Vacaciones'];
+
+function addWorker() {
+  const nombre = document.getElementById('w-nombre').value.trim();
+  if (!nombre) { toast('⚠️ Ingresa el nombre','var(--gold)'); return; }
+  const modal = document.getElementById('modal-add-worker');
+  const editId = modal.dataset.editId ? parseInt(modal.dataset.editId) : null;
+  const datos = {
+    rut:       document.getElementById('w-rut').value.trim(),
+    nombre,
+    cargo:     document.getElementById('w-cargo').value,
+    hhDefault: parseFloat(document.getElementById('w-hh').value)||12,
+    zona:      document.getElementById('w-zona').value||'Zona 1',
+    postura:   getPostura(),
+  };
+  if (editId) {
+    // Modo edición
+    roster = roster.map(w => w.id===editId ? {...w, ...datos} : w);
+    delete modal.dataset.editId;
+    toast('✏️ Trabajador actualizado');
+  } else {
+    // Modo agregar
+    const id = Date.now();
+    roster.push({id, ...datos});
+    daily[id] = { estado:'Presente', hh: datos.hhDefault };
+    dbSet(DB.DAILY, daily);
+    toast('✓ '+nombre+' agregado a la nómina');
+  }
+  dbSet(DB.ROSTER, roster);
+  closeModal('modal-add-worker');
+  document.getElementById('w-rut').value='';
+  document.getElementById('w-nombre').value='';
+  document.getElementById('w-hh').value='12';
+  document.getElementById('w-zona').value='Zona 1';
+  document.getElementById('w-postura-sel').value='';
+  document.getElementById('w-postura').value='';
+  document.getElementById('w-postura').style.display='none';
+  renderWorkersList();
+  updateStats();
+}
+
+function openEditWorker(id) {
+  const w = roster.find(x=>x.id===id);
+  if (!w) return;
+  // Reusar el modal de agregar trabajador como editor
+  document.getElementById('w-rut').value    = w.rut||'';
+  document.getElementById('w-nombre').value = w.nombre||'';
+  document.getElementById('w-cargo').value  = w.cargo||'';
+  document.getElementById('w-hh').value     = w.hhDefault||12;
+  document.getElementById('w-zona').value   = w.zona||'Zona 1';
+  // Cargar postura en select o manual
+  const postSel = document.getElementById('w-postura-sel');
+  const postOpts = [...postSel.options].map(o=>o.value);
+  if (w.postura && postOpts.includes(w.postura)) {
+    postSel.value = w.postura;
+    document.getElementById('w-postura').style.display='none';
+    document.getElementById('w-postura').value='';
+  } else if (w.postura) {
+    postSel.value = '__otro__';
+    document.getElementById('w-postura').style.display='block';
+    document.getElementById('w-postura').value = w.postura;
+  } else {
+    postSel.value='';
+    document.getElementById('w-postura').style.display='none';
+  }
+  // Marcar como edición
+  document.getElementById('modal-add-worker').dataset.editId = id;
+  openModal('modal-add-worker');
+}
+
+function removeWorker(id) {
+  if (!confirm('¿Eliminar este trabajador de la nómina permanente?')) return;
+  roster = roster.filter(w=>w.id!==id);
+  delete daily[id];
+  dbSet(DB.ROSTER, roster);
+  dbSet(DB.DAILY, daily);
+  renderWorkersList();
+  updateStats();
+  toast('🗑️ Eliminado','var(--gray)');
+}
+
+function cycleEstado(id) {
+  const w = roster.find(x=>x.id===id);
+  const d = daily[id]||{estado:'Presente',hh:(w?w.hhDefault:12)};
+  const i = ECYCLE.indexOf(d.estado);
+  d.estado = ECYCLE[(i+1)%ECYCLE.length];
+  // Si no está Presente, las HH quedan en 0
+  if (d.estado !== 'Presente') {
+    d.hh = 0;
+  } else {
+    d.hh = w ? w.hhDefault : 12;
+  }
+  daily[id] = d;
+  dbSet(DB.DAILY, daily);
+  renderWorkersList(); // re-render completo para actualizar el campo HH visible
+  updateStats();
+}
+
+function updateHH(id, val) {
+  if (!daily[id]) daily[id]={estado:'Presente',hh:12};
+  daily[id].hh = parseFloat(val)||0;
+  dbSet(DB.DAILY, daily);
+  updateStats();
+}
+
+function hhDe(w) {
+  const d = daily[w.id] || {};
+  if ((d.estado || 'Presente') !== 'Presente') return 0;
+  const v = parseFloat(d.hh);
+  return isNaN(v) ? (w.hhDefault || 0) : v;
+}
+
+function updateStats() {
+  const pres = roster.filter(w=>(daily[w.id]||{}).estado==='Presente').length;
+  const hh   = Math.round(roster.reduce((s,w)=>s+hhDe(w),0)*10)/10;
+  document.getElementById('st-total').textContent = roster.length;
+  document.getElementById('st-pres').textContent  = pres;
+  document.getElementById('st-hh').textContent    = hh;
+
+  // Refrescar vista previa de imagen de asistencia si está visible
+  if (formatoAsistencia === 'imagen' && roster.length) {
+    generarVistaAsistencia();
+  }
+}
+
+function renderWorkersList() {
+  const el = document.getElementById('workers-list');
+  if (!roster.length) {
+    el.innerHTML=`<div class="empty-state"><div class="ei">👷</div><div class="et">Nómina vacía. Agrega trabajadores.</div></div>`;
+    return;
+  }
+  const groups={Presente:[],Permiso:[],Ausente:[],Licencia:[],Vacaciones:[]};
+  roster.forEach((w,i)=>{
+    const d=daily[w.id]||{estado:'Presente',hh:w.hhDefault};
+    (groups[d.estado]||groups.Presente).push({w,d,i});
+  });
+  let html='';
+  Object.entries(groups).forEach(([est,items])=>{
+    if(!items.length) return;
+    html+=`<div class="sec-label">${EICONS[est]} ${est} <span class="sec-badge">${items.length}</span></div>`;
+    items.forEach(({w,d,i})=>{
+      const av=AVCOLORS[i%AVCOLORS.length];
+      const ini=w.nombre.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
+      html+=`<div class="worker-item">
+        <div class="w-avatar" style="background:${av.bg};color:${av.c}">${ini}</div>
+        <div class="w-info">
+          <div class="w-name">${w.nombre}</div>
+          <div class="w-sub">${w.cargo} · <span style="color:var(--gold2)">${w.zona||'—'}</span>${w.postura?` · 📍${w.postura}`:''}${w.rut?' · '+w.rut:''}</div>
+        </div>
+        <div class="w-right">
+          <button id="eb-${w.id}" class="estado-btn ${ECLS[d.estado]}" onclick="cycleEstado(${w.id})">${EICONS[d.estado]} ${d.estado}</button>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="hh-mini"><input type="number" value="${d.estado==='Presente'?d.hh:0}" min="0" max="24" step="0.5" ${d.estado!=='Presente'?'disabled style="opacity:.4"':''} onchange="updateHH(${w.id},this.value)"><span>HH</span></div>
+            <button class="icon-btn" onclick="openEditWorker(${w.id})" title="Editar">✏️</button>
+            <button class="icon-btn" onclick="removeWorker(${w.id})">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+  el.innerHTML=html;
+}
+
+// ══ SEND ATTENDANCE via WhatsApp + Plataforma Madre ══
+let formatoAsistencia = 'detallado'; // APK: solo texto
+
+// ── URL fija de la Plataforma Madre (no requiere configuración)
+const URL_PLATAFORMA_MADRE = 'https://script.google.com/macros/s/AKfycbweNg2RM6i2Dxs-HwDra8GaBVvfmSxszV67ImyzIkyP3zYBsKSfowCce9uLD36BFBgu/exec';
+
+function selFormatoAsis(el, fmt) {
+  document.querySelectorAll('#fmt-chips-asis .chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  formatoAsistencia = fmt;
+  // vista previa asistencia eliminada
+  if (fmt === 'imagen') generarVistaAsistencia();
+}
+
+function updateReportStats() {
+  const pres   = roster.filter(w=>(daily[w.id]||{}).estado==='Presente');
+  const hhActs = activities.reduce((s,a)=>s+(a.hh||0),0);
+  const hhTrab = pres.reduce((s,w)=>s+hhDe(w),0);
+  const totalHH= Math.max(hhTrab,hhActs);
+  const el1 = document.getElementById('rpt-acts');
+  const el2 = document.getElementById('rpt-hh');
+  const el3 = document.getElementById('rpt-pres');
+  if(el1) el1.textContent = activities.length;
+  if(el2) el2.textContent = totalHH;
+  if(el3) el3.textContent = pres.length;
+  // Pre-generar texto por si quiere enviar por WhatsApp
+  generateReport();
+}
+
+
+function generarVistaAsistencia() {
+  const c = cfgPerm;
+  const fecha = cfgDay.fecha
+    ? fechaSimple(new Date(cfgDay.fecha+'T12:00'))
+    : fechaSimple(new Date());
+  const pres   = roster.filter(w=>(daily[w.id]||{}).estado==='Presente');
+  const otros  = roster.filter(w=>(daily[w.id]||{}).estado!=='Presente');
+  const totalHH= pres.reduce((s,w)=>s+hhDe(w),0);
+
+  const DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const fCorta = (()=>{ const f=cfgDay.fecha||hoyISO(); const p=f.split('-'); const dd=new Date(f+'T12:00'); return DS[dd.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0]; })();
+  const turnoCorto = String(c.turno||'').replace(/\s*\d{1,2}:\d{2}.*$/,'').trim() || 'Turno';
+
+  let t='';
+  t+=`📋 *ASISTENCIA · ${c.cuadrilla||'—'}*\n`;
+  t+=`${fCorta} · ${turnoCorto} · Clima: ${cfgDay.clima||'—'}\n`;
+  t+=`Capataz: ${c.capataz||'—'} · ${c.disciplina||'—'}\n`;
+  t+=`\n✅ *PRESENTES ${pres.length}/${roster.length} · ${totalHH} HH*\n`;
+  pres.forEach((w,i)=>{
+    const hh=hhDe(w);
+    const extra = hh!==(w.hhDefault||12) ? ` (${hh} HH)` : '';
+    t+=`${i+1}. ${w.nombre} – ${w.cargo||'—'}${w.postura?' – '+w.postura:''}${extra}\n`;
+  });
+  if(otros.length){
+    t+=`\n⚠️ *AUSENCIAS (${otros.length})*\n`;
+    otros.forEach(w=>{ const d=daily[w.id]||{}; t+=`${w.nombre} – ${d.estado||'—'}\n`; });
+  }
+  t=t.replace(/\n$/,'');
+  window._asisReport = t;
+  window._asisData = { c, fecha, pres, otros, totalHH };
+
+  if (formatoAsistencia === 'imagen') {
+    dibujarAsistenciaImagen(window._asisData);
+  }
+}
+
+
+// ── APK: copiar al portapapeles
+function copiarTexto(txt) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(function() {
+      toast('📋 Copiado — pégalo en WhatsApp', 'var(--green)');
+    }).catch(function() { copiarFallback(txt); });
+  } else { copiarFallback(txt); }
+}
+function copiarFallback(txt) {
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); toast('📋 Copiado — pégalo en WhatsApp','var(--green)'); }
+  catch(e) { toast('⚠️ No se pudo copiar','var(--gold)'); }
+  document.body.removeChild(ta);
+}
+
+function hoyISO() {
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+var _modoFecha = 'asis';
+var _climaEnvio = '';
+
+function climaLimpio(t){ return String(t||'').replace(/[^\w\sáéíóúñü]/gi,'').trim(); }
+function selClimaEnvio(el){
+  document.querySelectorAll('#clima-envio-chips .chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel'); _climaEnvio = climaLimpio(el.textContent);
+}
+function jornadaConfirmadaHoy(){ return cfgDay.confirmado === hoyISO() && !!cfgDay.fecha; }
+
+function abrirModalFecha(modo) {
+  _modoFecha = modo;
+  const hoy = hoyISO();
+  const yaConf = jornadaConfirmadaHoy();
+  document.getElementById('fecha-envio').value = yaConf ? cfgDay.fecha : hoy;
+  _climaEnvio = yaConf ? (cfgDay.clima||'') : '';
+  document.querySelectorAll('#clima-envio-chips .chip').forEach(c=>{
+    c.classList.toggle('sel', !!_climaEnvio && climaLimpio(c.textContent)===_climaEnvio);
+  });
+  const av = document.getElementById('fecha-envio-aviso');
+  const ant = cfgDay.fecha && cfgDay.fecha!==hoy && !yaConf;
+  av.innerHTML = ant
+    ? '⚠️ La última fecha registrada es <b>'+cfgDay.fecha.split('-').reverse().join('/')+'</b>. Se propone la fecha de hoy; corrígela si corresponde.'
+    : 'Confirma la fecha y el clima de la jornada antes de enviar.';
+  av.style.color = ant ? 'var(--gold)' : 'var(--gray)';
+  document.getElementById('btn-confirmar-fecha').textContent = modo==='asis' ? '✅ Confirmar y Enviar Asistencia' : '✅ Confirmar y Continuar';
+  openModal('modal-fecha-envio');
+}
+
+function pedirFechaAsistencia() {
+  if (!roster.length) { toast('⚠️ La nómina está vacía','var(--gold)'); return; }
+  abrirModalFecha('asis');
+}
+
+function confirmarFechaEnvio() {
+  const f = document.getElementById('fecha-envio').value;
+  if (!f) { toast('⚠️ Selecciona la fecha','var(--gold)'); return; }
+  if (!_climaEnvio) { toast('⚠️ Selecciona la condición climática','var(--gold)'); return; }
+  cfgDay.fecha = f; cfgDay.clima = _climaEnvio; cfgDay.confirmado = hoyISO();
+  curClima = _climaEnvio;
+  dbSet(DB.CONFIG_DAY, cfgDay);
+  const cf = document.getElementById('cfg-fecha'); if (cf) cf.value = f;
+  renderDiaInfo();
+  closeModal('modal-fecha-envio');
+  if (_modoFecha === 'asis') sendAttendanceWA(); else enviarTodo();
+}
+
+function renderDiaInfo() {
+  const el = document.getElementById('dia-info'); if (!el) return;
+  el.innerHTML = jornadaConfirmadaHoy()
+    ? '📅 Jornada: <b>'+fechaSimple(new Date(cfgDay.fecha+'T12:00'))+'</b> · Clima: <b>'+(cfgDay.clima||'—')+'</b>'
+    : '📅 La fecha y el clima se confirman al enviar la asistencia.';
+}
+
+function sendAttendanceWA() {
+  generarVistaAsistencia();
+  const { c, pres, otros, totalHH } = window._asisData;
+
+  // 1. WhatsApp — según formato elegido
+  if (formatoAsistencia === 'imagen') {
+    setTimeout(() => compartirImagenAsistenciaWhatsApp(), 250);
+  } else {
+    copiarTexto(window._asisReport||'');
+  }
+
+  // 2. Enviar asistencia a la Plataforma Madre (sin actividades aún, solo asistencia)
+  const url = cfgPerm.urlMadre;
+  if (!url) { toast('📲 WhatsApp OK — Sin URL de Plataforma configurada','var(--gold)'); return; }
+
+  toast('📡 Enviando asistencia a Plataforma...','var(--blue2)');
+  const payload = {
+    cfgPerm, cfgDay, roster,
+    daily: Object.fromEntries(Object.entries(daily).map(([k,v])=>[k,v])),
+    activities: activities, // se incluyen las que ya existan, no se borran
+  };
+  enviarAPlataforma(payload, '✅ Asistencia enviada y guardada en Plataforma Madre');
+}
+
+// Función reutilizable de envío por form-POST oculto
+// ── Envío pendiente (si la plataforma no confirmó, se reintenta al recuperar conexión)
+const KEY_PEND = 'or_envio_pend_v1';
+function envioPendiente(){ try { return JSON.parse(localStorage.getItem(KEY_PEND)||'null'); } catch(e){ return null; } }
+function marcarPendiente(){ try { localStorage.setItem(KEY_PEND, JSON.stringify({fecha: cfgDay.fecha||hoyISO(), ts: Date.now()})); } catch(e){} renderEstadoEnvio(); }
+function limpiarPendiente(){ try { localStorage.removeItem(KEY_PEND); } catch(e){} renderEstadoEnvio(); }
+function renderEstadoEnvio(){
+  const p = envioPendiente();
+  const html = p ? '<span style="color:var(--gold)">⏳ Hay datos del '+p.fecha.split('-').reverse().join('/')+' pendientes de confirmar en la Plataforma Madre. Se reenviarán al recuperar conexión.</span>' : '';
+  document.querySelectorAll('.envio-status').forEach(el => el.innerHTML = html);
+}
+function payloadActual(){
+  try { recalcularHH(); } catch(e) {}
+  return { cfgPerm, cfgDay, roster,
+    daily: Object.fromEntries(Object.entries(daily).map(([k,v])=>[k,v])),
+    activities };
+}
+// POST x-www-form-urlencoded (sin preflight). Apps Script lo recibe en doPost → e.parameter.payload
+function postPlataforma(url, payloadJson, timeoutMs){
+  const ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+  const tm = ctrl ? setTimeout(()=>ctrl.abort(), timeoutMs||30000) : null;
+  return fetch(url, { method:'POST', redirect:'follow',
+      body: new URLSearchParams({ payload: payloadJson }),
+      signal: ctrl ? ctrl.signal : undefined })
+    .then(r => r.text())
+    .then(txt => { if (tm) clearTimeout(tm); return JSON.parse(txt); })
+    .catch(err => { if (tm) clearTimeout(tm); throw err; });
+}
+
+let _enviando = false, _encolado = null;
+function _finEnvio(){
+  _enviando = false;
+  if (_encolado) { const q = _encolado; _encolado = null; enviarAPlataforma(payloadActual(), q.msg, q.sil); }
+}
+function enviarAPlataforma(payload, mensajeExito, silencioso) {
+  try { recalcularHH(); } catch(e) {}
+  // Un envío a la vez: si hay uno en curso, se reenvía con los datos más recientes al terminar
+  if (_enviando) {
+    if (!_encolado || !silencioso) _encolado = { msg: mensajeExito, sil: !!silencioso && !(_encolado && !_encolado.sil) };
+    return;
+  }
+  const url = cfgPerm && cfgPerm.urlMadre ? cfgPerm.urlMadre.trim() : '';
+  const avisar = (m,c) => { if (!silencioso) toast(m,c); };
+
+  if (!url) { avisar('⚠️ Sin URL de Plataforma configurada — revisa Config','var(--gold)'); return; }
+  if (!url.startsWith('https://')) { avisar('⚠️ La URL debe empezar con https:// — revisa Config','var(--gold)'); return; }
+
+  let payloadJson;
+  try { payloadJson = JSON.stringify(payload); }
+  catch (err) { avisar('❌ Error preparando datos: ' + err.message, 'var(--red)'); return; }
+
+  marcarPendiente();
+  avisar('📡 Enviando a Plataforma Madre...','var(--blue2)');
+  _enviando = true;
+
+  postPlataforma(url, payloadJson, 75000)
+    .then(res => {
+      if (res && res.ok) {
+        limpiarPendiente();
+        try { registrarConexionOK(undefined); } catch(e) {}
+        const s = res.stats || {};
+        avisar((mensajeExito || '✅ Enviado a Plataforma Madre') + (s.actividades!=null ? ' · '+s.presentes+' presentes · '+s.actividades+' act.' : ''),'var(--green)');
+      } else if (res && /ocupada/i.test(res.error||'')) {
+        // Muchas cuadrillas enviando a la vez: queda pendiente y se reintenta solo
+        avisar('⏳ Plataforma ocupada. Se reintentará automáticamente en unos segundos.','var(--gold)');
+        setTimeout(reintentarPendiente, 20000);
+      } else {
+        // La plataforma respondió con error: queda pendiente y se informa el motivo
+        avisar('❌ La Plataforma rechazó los datos: ' + ((res && res.error) || 'respuesta inválida') + '. Contacta al administrador.','var(--red)');
+      }
+    })
+    .catch(() => {
+      // Sin respuesta legible (sin señal o bloqueo del navegador): respaldo por formulario oculto
+      enviarPorFormulario(url, payloadJson, mensajeExito, silencioso);
+    })
+    .finally(_finEnvio);
+}
+
+// Respaldo: form-POST a un iframe oculto (método original)
+function enviarPorFormulario(url, payloadJson, mensajeExito, silencioso) {
+  if (!navigator.onLine) {
+    if (!silencioso) toast('📵 Sin conexión a internet. Los datos quedan pendientes y se enviarán al recuperar señal.','var(--gold)',6000);
+    return;
+  }
+  try {
+    const form = document.createElement('form');
+    form.method = 'POST'; form.action = url; form.target = 'iframe-madre'; form.style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'hidden'; input.name = 'payload'; input.value = payloadJson;
+    form.appendChild(input);
+    let iframe = document.getElementById('iframe-madre');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.name = 'iframe-madre'; iframe.id = 'iframe-madre'; iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+    }
+    let confirmado = false;
+    iframe.onload = function(){
+      confirmado = true;
+      limpiarPendiente();
+      if (!silencioso) toast(mensajeExito || '✅ Enviado a Plataforma Madre','var(--green)');
+    };
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+    setTimeout(()=>{
+      if (!confirmado && !silencioso) toast('⚠️ Sin confirmación de la plataforma. Los datos quedan pendientes y se reintentará.','var(--gold)',6000);
+    }, 20000);
+  } catch(e) {
+    if (!silencioso) toast('❌ Error enviando a plataforma: '+(e.message||e),'var(--red)');
+  }
+}
+
+// Reintento automático de un envío pendiente (solo si sigue siendo la misma jornada)
+function reintentarPendiente(){
+  const p = envioPendiente();
+  if (!p || _enviando) return;
+  if (p.fecha !== (cfgDay.fecha||'')) return; // la jornada cambió: no mezclar datos
+  enviarAPlataforma(payloadActual(), '✅ Datos pendientes enviados a Plataforma Madre', false);
+}
+
+// ══ ACTIVITIES ══
+function nowTime() {
+  const n=new Date();
+  return n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');
+}
+
+// ── Helpers para selects de Actividad y Elemento
+function onFrenteSel(val) {
+  var el = document.getElementById('a-frente');
+  el.style.display = val === '__otro__' ? 'block' : 'none';
+  if (val !== '__otro__') el.value = val; // guardar valor seleccionado en el input oculto
+}
+
+function onActSel(val) {
+  const el = document.getElementById('a-act-manual');
+  el.style.display = val==='__otro__' ? 'block' : 'none';
+  if (val!=='__otro__') el.value='';
+}
+function onElemSel(val) {
+  const el = document.getElementById('a-elem-manual');
+  el.style.display = val==='__otro__' ? 'block' : 'none';
+  if (val!=='__otro__') el.value='';
+}
+function onPosturaSel(val) {
+  const el = document.getElementById('w-postura');
+  el.style.display = val==='__otro__' ? 'block' : 'none';
+  if (val!=='__otro__') el.value='';
+}
+function getPostura() {
+  const sel = document.getElementById('w-postura-sel').value;
+  return sel==='__otro__' ? document.getElementById('w-postura').value.trim() : sel;
+}
+
+// ── Envío automático silencioso al guardar actividad
+function autoEnviarPlataforma() {
+  try { recalcularHH(); dbSet(DB.ACTIVITIES, activities); } catch(e) {}
+  // Solo si la fecha de la jornada ya fue confirmada hoy (evita escribir sobre el reporte de otro día)
+  if (!jornadaConfirmadaHoy()) return;
+  try { enviarAPlataforma(payloadActual(), null, true); } catch(e) {}
+}
+
+function openAddActModal() {
+  _pendingMove = null;
+  document.getElementById('act-edit-id').value='';
+  document.getElementById('modal-act-title').textContent='🔨 Nueva Actividad';
+  document.getElementById('a-frente-sel').value='';
+  document.getElementById('a-frente').value='';
+  document.getElementById('a-frente').style.display='none';
+  document.getElementById('a-act-sel').value='';
+  document.getElementById('a-act-manual').value='';
+  document.getElementById('a-act-manual').style.display='none';
+  document.getElementById('a-elem-sel').value='';
+  document.getElementById('a-elem-manual').value='';
+  document.getElementById('a-elem-manual').style.display='none';
+  document.getElementById('a-desc').value='';
+  document.getElementById('a-inicio').value=nowTime();
+  document.getElementById('a-termino').value='';
+  document.getElementById('a-ntrab').value='';
+  document.getElementById('a-plan-cant').value='';
+  document.getElementById('a-real-cant').value='';
+  document.getElementById('a-unidad').value='';
+  document.getElementById('a-tramo1').value='';
+  document.getElementById('a-tramo2').value='';
+  document.getElementById('a-eje1').value='';
+  document.getElementById('a-eje2').value='';
+  document.getElementById('a-cota1').value='';
+  document.getElementById('a-cota2').value='';
+  document.getElementById('a-obs').value='';
+  document.getElementById('a-hh-calc').textContent='HH calculadas: —';
+  document.getElementById('a-mov-info').textContent='Si durante el día cambia el personal, usa el botón 👥 Mover en la actividad.';
+  document.getElementById('a-avance-pct').textContent='Avance: —';
+  // reset cat chips
+  document.querySelectorAll('#cat-chips .chip').forEach((c,i)=>c.classList.toggle('sel',i===0));
+  curCat='Mov. Tierra';
+  openModal('modal-add-act');
+}
+
+// Override btn
+document.querySelector('[onclick="openModal(\'modal-add-act\')"]').setAttribute('onclick','openAddActModal()');
+
+// ══════════════════════════════════════════════════════════════════
+// HH POR TRAMOS DE PERSONAL
+// Cada actividad guarda tramosPers: [{desde:'07:00', n:5}, {desde:'13:00', n:3}]
+// HH = Σ (trabajadores del tramo × horas del tramo − colación)
+// Sin hora de término: se proyecta hasta el fin del turno.
+// ══════════════════════════════════════════════════════════════════
+function hm2min(t) { const p=String(t||'').split(':'); return (parseInt(p[0])||0)*60+(parseInt(p[1])||0); }
+function finTurno() {
+  const m = String((cfgPerm&&cfgPerm.turno)||'').match(/(\d{2}:\d{2})\s*$/);
+  return m ? m[1] : '19:00';
+}
+function tramosDe(a) {
+  let t = (Array.isArray(a.tramosPers) && a.tramosPers.length)
+    ? a.tramosPers.slice()
+    : [{ desde: a.inicio || '07:00', n: a.ntrab || 0 }];
+  return t.sort((x,y)=>hm2min(x.desde)-hm2min(y.desde));
+}
+function nActual(a) { const t=tramosDe(a); return t.length ? (t[t.length-1].n||0) : 0; }
+function hhActividad(a) {
+  const T   = tramosDe(a);
+  const fin = hm2min(a.termino || finTurno());
+  let total = 0;
+  for (let i=0;i<T.length;i++) {
+    const ini = hm2min(T[i].desde);
+    const end = i+1<T.length ? Math.min(hm2min(T[i+1].desde), fin) : fin;
+    let mins = end - ini;
+    if (mins>0) {
+      mins -= descontarColacion(ini, end);
+      if (mins>0) total += (mins/60)*(T[i].n||0);
+    }
+  }
+  return Math.round(total*10)/10;
+}
+function recalcularHH() { activities.forEach(a=>{ a.hh = hhActividad(a); }); }
+function txtTramos(a) {
+  const T = tramosDe(a);
+  if (T.length<2) return '';
+  return T.map(t=>`${t.desde} → ${t.n} trab.`).join(' · ');
+}
+function round1(x){ return Math.round((x||0)*10)/10; }
+
+// ── Balance de HH en vivo (pestaña Actividades)
+// ── Parámetros del balance de HH
+const COLACION_HH       = 1;    // 1 h de colación (13:00–14:00) no es trabajo efectivo
+const UMBRAL_COLACION   = 6;    // se descuenta colación solo a jornadas mayores a 6 HH
+const TOLERANCIA_MIN    = 40;   // min por trabajador: charlas de seguridad y traslados
+
+// Calcula el balance: HH efectivas del personal vs HH asignadas a actividades
+function calcularBalanceHH() {
+  const pres   = roster.filter(w=>(daily[w.id]||{}).estado==='Presente');
+  const hhPers = round1(pres.reduce((s,w)=>s+hhDe(w),0));
+  const colac  = round1(pres.reduce((s,w)=>s+(hhDe(w) > UMBRAL_COLACION ? COLACION_HH : 0),0));
+  const efect  = round1(hhPers - colac);
+  const hhAsig = round1(activities.reduce((s,a)=>s+(a.hh||0),0));
+  const tol    = round1(pres.length * TOLERANCIA_MIN / 60);
+  const diff   = round1(efect - hhAsig);           // + faltan · − exceso
+  let tipo;
+  if (diff > tol)                tipo = 'faltan';
+  else if (diff < -0.5)          tipo = 'exceso';
+  else                           tipo = 'ok';
+  return { pres: pres.length, hhPers, colac, efect, hhAsig, tol, diff, tipo };
+}
+
+// ── Balance de HH en vivo (pestaña Actividades)
+function renderHHBalance() {
+  const el = document.getElementById('hh-balance');
+  if (!el) return;
+  const B = calcularBalanceHH();
+  let estado, color, nota = '';
+  if (B.tipo === 'ok') {
+    estado = '✅ HH cuadradas'; color = 'var(--green)';
+    if (B.diff > 0.5) nota = 'Diferencia de '+B.diff+' HH dentro de la tolerancia por charlas y traslados';
+  } else if (B.tipo === 'faltan') {
+    estado = '⚠️ Faltan '+B.diff+' HH por asignar'; color = 'var(--gold)';
+    nota = 'Tolerancia por charlas y traslados: '+B.tol+' HH ('+TOLERANCIA_MIN+' min por trabajador)';
+  } else {
+    estado = '🔴 Exceso de '+Math.abs(B.diff)+' HH asignadas'; color = 'var(--red)';
+  }
+  const enCurso = activities.some(a=>a.estado!=='terminada' && !a.termino);
+  el.innerHTML = '<div style="background:var(--card);border:1px solid var(--border);border-left:3px solid '+color+';border-radius:8px;padding:9px 12px;">'
+    + '<div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--mono);">'
+    + '<span>Efectivas: <b>'+B.efect+'</b></span><span>Asignadas: <b>'+B.hhAsig+'</b></span></div>'
+    + '<div style="font-size:10px;color:var(--gray);font-family:var(--mono);margin-top:2px;">Personal '+B.hhPers+' HH − colación '+B.colac+' HH</div>'
+    + '<div style="font-size:12px;font-weight:700;color:'+color+';margin-top:4px;">'+estado+'</div>'
+    + (nota ? '<div style="font-size:10px;color:var(--gray);margin-top:2px;">'+nota+'</div>' : '')
+    + (enCurso ? '<div style="font-size:10px;color:var(--gray);margin-top:2px;">Incluye proyección de actividades en curso hasta las '+finTurno()+'</div>' : '')
+    + '</div>';
+}
+
+// ── Mover personal entre actividades
+let _pendingMove = null;
+
+function openMoverModal(id) {
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  const cur = nActual(a);
+  if (cur<=0) { toast('⚠️ Esta actividad no tiene personal asignado','var(--gold)'); return; }
+  document.getElementById('mover-src-id').value = id;
+  document.getElementById('mover-info').innerHTML = 'Desde: <b>'+a.frente+'</b>'+(a.actividad?' — '+a.actividad:'')+'<br>Personal actual: <b>'+cur+'</b> trabajador(es)';
+  const nEl = document.getElementById('mover-n');
+  nEl.value = ''; nEl.max = cur;
+  document.getElementById('mover-hora').value = nowTime();
+  const sel = document.getElementById('mover-dest');
+  let opts = '<option value="">— Seleccionar destino —</option>';
+  activities.filter(x=>x.id!==id && x.estado!=='terminada').forEach(x=>{
+    opts += '<option value="'+x.id+'">📍 '+x.frente+(x.actividad?' — '+x.actividad:'')+' ('+nActual(x)+' trab.)</option>';
+  });
+  opts += '<option value="__nueva__">➕ Nueva actividad</option>';
+  opts += '<option value="__retiro__">↩️ Retirar sin destino</option>';
+  sel.innerHTML = opts;
+  openModal('modal-mover');
+}
+
+// Agrega un tramo; si ya existe uno a esa misma hora, lo reemplaza
+function agregarTramo(a, hora, n) {
+  const T = tramosDe(a).filter(t=>t.desde!==hora);
+  T.push({ desde: hora, n: Math.max(0, n) });
+  a.tramosPers = T.sort((x,y)=>hm2min(x.desde)-hm2min(y.desde));
+}
+
+function validarHoraTramo(a, hora) {
+  const T = tramosDe(a);
+  if (hm2min(hora) < hm2min(T[T.length-1].desde)) return 'La hora debe ser posterior al último cambio ('+T[T.length-1].desde+')';
+  if (a.termino && hm2min(hora) >= hm2min(a.termino)) return 'La actividad terminó a las '+a.termino;
+  return '';
+}
+
+function aplicarSalida(src, k, hora) {
+  agregarTramo(src, hora, nActual(src) - k);
+}
+
+function saveMover() {
+  const id   = parseInt(document.getElementById('mover-src-id').value);
+  const src  = activities.find(x=>x.id===id);
+  const k    = parseInt(document.getElementById('mover-n').value)||0;
+  const hora = document.getElementById('mover-hora').value;
+  const dest = document.getElementById('mover-dest').value;
+  if (!src) return;
+  const cur = nActual(src);
+  if (k<1 || k>cur) { toast('⚠️ Cantidad inválida (máximo '+cur+')','var(--gold)'); return; }
+  if (!hora)         { toast('⚠️ Indica la hora del cambio','var(--gold)'); return; }
+  if (!dest)         { toast('⚠️ Selecciona un destino','var(--gold)'); return; }
+  let err = validarHoraTramo(src, hora);
+  if (err) { toast('⚠️ '+err,'var(--gold)'); return; }
+
+  if (dest === '__nueva__') {
+    closeModal('modal-mover');
+    openAddActModal();
+    _pendingMove = { srcId: id, k: k, hora: hora };
+    document.getElementById('a-inicio').value = hora;
+    document.getElementById('a-ntrab').value  = k;
+    calcHH();
+    toast('📝 Completa la nueva actividad para '+k+' trabajador(es)','var(--blue2)');
+    return;
+  }
+
+  if (dest === '__retiro__') {
+    aplicarSalida(src, k, hora);
+  } else {
+    const dst = activities.find(x=>x.id===parseInt(dest));
+    if (!dst) return;
+    if (dst.inicio && hm2min(hora) < hm2min(dst.inicio)) { toast('⚠️ La actividad destino inicia a las '+dst.inicio,'var(--gold)'); return; }
+    err = validarHoraTramo(dst, hora);
+    if (err) { toast('⚠️ Destino: '+err,'var(--gold)'); return; }
+    aplicarSalida(src, k, hora);
+    agregarTramo(dst, hora, nActual(dst) + k);
+  }
+  recalcularHH();
+  dbSet(DB.ACTIVITIES, activities);
+  closeModal('modal-mover');
+  renderActivitiesList();
+  toast('👥 '+k+' trabajador(es) movido(s) a las '+hora,'var(--green)');
+  autoEnviarPlataforma();
+}
+
+// Descuenta colación 13:00–14:00 si el rango la incluye
+function descontarColacion(inicioMin, terminoMin) {
+  const colIni = 13*60, colFin = 14*60;
+  if (inicioMin < colFin && terminoMin > colIni) {
+    const overlap = Math.min(terminoMin, colFin) - Math.max(inicioMin, colIni);
+    return Math.max(overlap, 0);
+  }
+  return 0;
+}
+
+function calcHH() {
+  const n  = parseInt(document.getElementById('a-ntrab').value)||0;
+  const t0 = document.getElementById('a-inicio').value;
+  const t1 = document.getElementById('a-termino').value;
+  const editId = document.getElementById('act-edit-id').value;
+  const base = editId ? (activities.find(a=>a.id===parseInt(editId))||{}) : {};
+  const tmp  = construirTramosForm(base, t0, n);
+  const hh   = hhActividad({ tramosPers: tmp, inicio: t0, termino: t1, ntrab: n });
+  let nota = '';
+  if (tmp.length>1) nota += ' · '+(tmp.length-1)+' cambio(s) de personal';
+  if (!t1) nota += ' · proyectado a las '+finTurno();
+  document.getElementById('a-hh-calc').textContent = n>0 ? `HH calculadas: ${hh} HH (${n} trab. al inicio)${nota}` : 'HH calculadas: —';
+  const info = document.getElementById('a-mov-info');
+  if (info) info.textContent = tmp.length>1
+    ? 'Cambios de personal: ' + tmp.map(t=>t.desde+' → '+t.n).join(' · ')
+    : 'Si durante el día cambia el personal, usa el botón 👥 Mover en la actividad.';
+  calcAvance();
+}
+
+// Tramos del formulario: el primero lo definen inicio + N° trabajadores; se conservan los cambios posteriores
+function construirTramosForm(base, inicio, n) {
+  const desde = inicio || '07:00';
+  const prev  = (Array.isArray(base.tramosPers) ? base.tramosPers : []).slice()
+                  .sort((x,y)=>hm2min(x.desde)-hm2min(y.desde));
+  const resto = prev.slice(1).filter(t=>hm2min(t.desde) > hm2min(desde));
+  return [{ desde: desde, n: n }].concat(resto);
+}
+
+document.getElementById('a-inicio').addEventListener('change', calcHH);
+document.getElementById('a-termino').addEventListener('change', calcHH);
+document.getElementById('a-real-cant').addEventListener('input', calcAvance);
+document.getElementById('a-plan-cant').addEventListener('input', calcAvance);
+
+function calcAvance() {
+  const plan = parseFloat(document.getElementById('a-plan-cant').value)||0;
+  const real = parseFloat(document.getElementById('a-real-cant').value)||0;
+  const un   = document.getElementById('a-unidad').value;
+  if (plan>0 && real>=0) {
+    const pct = Math.round((real/plan)*100);
+    document.getElementById('a-avance-pct').textContent = `Avance: ${real}/${plan} ${un} = ${pct}%`;
+  } else {
+    document.getElementById('a-avance-pct').textContent = 'Avance: —';
+  }
+}
+
+function getHHCalc() {
+  const n  = parseInt(document.getElementById('a-ntrab').value)||0;
+  const t0 = document.getElementById('a-inicio').value;
+  const t1 = document.getElementById('a-termino').value;
+  if (!n) return 0;
+  if (t0 && t1) {
+    const [h0,m0]=t0.split(':').map(Number);
+    const [h1,m1]=t1.split(':').map(Number);
+    let mins=(h1*60+m1)-(h0*60+m0);
+    if(mins>0){ mins -= descontarColacion(h0*60+m0, h1*60+m1); }
+    return mins>0 ? Math.round((mins/60)*n*10)/10 : 0;
+  }
+  return n*11; // jornada completa con colación descontada
+}
+
+// ── Trabajadores asignados en un instante (todas las actividades)
+function presentesHoy(){ return roster.filter(w=>(daily[w.id]||{}).estado==='Presente').length; }
+function nEnHora(a, t){
+  const T=tramosDe(a), ini=hm2min(a.inicio||T[0].desde), fin=hm2min(a.termino||finTurno());
+  if (t<ini || t>=fin) return 0;
+  let n=0; for (const tr of T) if (hm2min(tr.desde)<=t) n=tr.n||0;
+  return n;
+}
+function ocupadosEnHora(t, excluirId){
+  return activities.reduce((s,a)=>s+(a.id===excluirId?0:nEnHora(a,t)),0);
+}
+// Máximo de trabajadores simultáneos en el día (para detectar dobles asignaciones)
+function picoSimultaneo(){
+  const pts=new Set();
+  activities.forEach(a=>{ tramosDe(a).forEach(t=>pts.add(hm2min(t.desde))); if(a.inicio) pts.add(hm2min(a.inicio)); });
+  let max=0, hora='';
+  pts.forEach(t=>{ const n=ocupadosEnHora(t,null); if(n>max){max=n; hora=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');} });
+  return {max, hora};
+}
+
+function saveActivity() {
+  const frente = document.getElementById('a-frente').value.trim();
+  const desc   = document.getElementById('a-desc').value.trim();
+  if (!frente||!desc) { toast('⚠️ Frente y Descripción requeridos','var(--gold)'); return; }
+  { const hIni = document.getElementById('a-inicio').value, hFin = document.getElementById('a-termino').value;
+    if (hIni && hFin && hm2min(hFin) <= hm2min(hIni)) {
+      toast('⚠️ La hora de término ('+hFin+') debe ser posterior a la hora de inicio ('+hIni+'). Corrige las horas.','var(--gold)',6000);
+      document.getElementById('a-termino').focus(); return;
+    } }
+  { const pc = parseFloat(document.getElementById('a-plan-cant').value)||0, rc = parseFloat(document.getElementById('a-real-cant').value)||0;
+    if ((pc>0 || rc>0) && !document.getElementById('a-unidad').value) {
+      toast('⚠️ Selecciona la unidad de medida del avance','var(--gold)');
+      document.getElementById('a-unidad').focus(); return;
+    } }
+  const nTrabForm = parseInt(document.getElementById('a-ntrab').value)||0;
+  const presTot   = presentesHoy();
+  if (nTrabForm < 1) { toast('⚠️ Ingresa el N° de trabajadores asignados','var(--gold)'); document.getElementById('a-ntrab').focus(); return; }
+  if (!presTot) { toast('⚠️ Primero marca la asistencia del personal','var(--gold)'); return; }
+  if (nTrabForm > presTot) { toast('⚠️ Máximo '+presTot+' trabajadores (presentes en la jornada)','var(--gold)'); document.getElementById('a-ntrab').focus(); return; }
+  { const editIdV = parseInt(document.getElementById('act-edit-id').value)||null;
+    const iniV = document.getElementById('a-inicio').value || '07:00';
+    const ocup = ocupadosEnHora(hm2min(iniV), editIdV) - ((typeof _pendingMove!=='undefined' && _pendingMove && !editIdV) ? _pendingMove.k : 0);
+    const disp = Math.max(0, presTot - ocup);
+    window._avisoDisp = '';
+    if (nTrabForm > disp) {
+      // Ya no bloquea: el trabajo (ej. andamios) es dinámico y se registra después.
+      // Se informa, y el control final lo hace el balance de HH antes de enviar el reporte.
+      const tIni = hm2min(iniV);
+      const det = activities.filter(a => a.id!==editIdV && nEnHora(a,tIni)>0)
+        .map(a => (a.frente||'Actividad')+' ('+nEnHora(a,tIni)+(a.termino?', hasta '+a.termino:', en curso')+')');
+      window._avisoDisp = 'ℹ️ Guardada. Ojo: a las '+iniV+' ya había '+ocup+' de '+presTot+' trabajadores en otras actividades'
+        + (det.length ? ' ('+det.join('; ')+')' : '')
+        + '. Revisa las horas de término para que cuadre el balance de HH.';
+    } }
+
+  // Actividad: select o manual
+  const actSel = document.getElementById('a-act-sel').value;
+  const actividad = actSel==='__otro__'
+    ? document.getElementById('a-act-manual').value.trim()
+    : actSel;
+
+  // Elemento: select o manual
+  const elemSel = document.getElementById('a-elem-sel').value;
+  const elemento = elemSel==='__otro__'
+    ? document.getElementById('a-elem-manual').value.trim()
+    : elemSel;
+
+  const editId = document.getElementById('act-edit-id').value;
+  const act = {
+    id:        editId ? parseInt(editId) : Date.now(),
+    frente,
+    actividad,
+    elemento,
+    desc,
+    categoria: curCat,
+    inicio:    document.getElementById('a-inicio').value,
+    termino:   document.getElementById('a-termino').value,
+    ntrab:     parseInt(document.getElementById('a-ntrab').value)||0,
+    hh:        0,
+    planCant:  parseFloat(document.getElementById('a-plan-cant').value)||0,
+    realCant:  parseFloat(document.getElementById('a-real-cant').value)||0,
+    unidad:    document.getElementById('a-unidad').value,
+    tramo1:    document.getElementById('a-tramo1').value.trim(),
+    tramo2:    document.getElementById('a-tramo2').value.trim(),
+    eje1:      document.getElementById('a-eje1').value.trim(),
+    eje2:      document.getElementById('a-eje2').value.trim(),
+    cota1:     document.getElementById('a-cota1').value.trim(),
+    cota2:     document.getElementById('a-cota2').value.trim(),
+    obs:       document.getElementById('a-obs').value.trim(),
+    pausas:    editId ? (activities.find(a=>a.id===parseInt(editId))||{}).pausas||[] : [],
+    estado:    editId ? (activities.find(a=>a.id===parseInt(editId))||{}).estado||'activa' : 'activa',
+  };
+
+  // Tramos de personal y HH reales
+  const prevAct = editId ? (activities.find(a=>a.id===parseInt(editId))||{}) : {};
+  act.tramosPers = construirTramosForm(prevAct, act.inicio, act.ntrab);
+  if (prevAct.autoCerrada) act.autoCerrada = prevAct.autoCerrada;
+  act.hh = hhActividad(act);
+
+  // Movimiento pendiente desde "👥 Mover → Nueva actividad"
+  if (!editId && _pendingMove) {
+    const src = activities.find(x=>x.id===_pendingMove.srcId);
+    if (src && !validarHoraTramo(src, _pendingMove.hora) && nActual(src) >= _pendingMove.k) {
+      aplicarSalida(src, _pendingMove.k, _pendingMove.hora);
+    }
+    _pendingMove = null;
+  }
+
+  if (editId) {
+    activities = activities.map(a=>a.id===parseInt(editId)?act:a);
+  } else {
+    activities.push(act);
+  }
+  recalcularHH();
+  dbSet(DB.ACTIVITIES, activities);
+  closeModal('modal-add-act');
+  renderActivitiesList();
+  if (window._avisoDisp) { toast(window._avisoDisp,'var(--gold)',9000); window._avisoDisp=''; }
+  else toast(editId?'✏️ Actividad actualizada':'✓ Actividad registrada');
+  autoEnviarPlataforma();
+}
+
+function editActivity(id) {
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  document.getElementById('act-edit-id').value = id;
+  document.getElementById('modal-act-title').textContent = '✏️ Editar Actividad';
+  // Cargar frente en select o manual
+  var frenteSel = document.getElementById('a-frente-sel');
+  var frenteOpts = [...frenteSel.options].map(o=>o.value);
+  if (a.frente && frenteOpts.includes(a.frente)) {
+    frenteSel.value = a.frente;
+    document.getElementById('a-frente').style.display='none';
+    document.getElementById('a-frente').value = a.frente;
+  } else if (a.frente) {
+    frenteSel.value = '__otro__';
+    document.getElementById('a-frente').style.display='block';
+    document.getElementById('a-frente').value = a.frente;
+  } else {
+    frenteSel.value='';
+    document.getElementById('a-frente').style.display='none';
+  }
+  document.getElementById('a-desc').value      = a.desc;
+  document.getElementById('a-inicio').value    = a.inicio||'07:00';
+  document.getElementById('a-termino').value   = a.termino||'';
+  document.getElementById('a-ntrab').value     = a.ntrab||'';
+  document.getElementById('a-plan-cant').value = a.planCant||'';
+  document.getElementById('a-real-cant').value = a.realCant||'';
+  document.getElementById('a-unidad').value    = a.unidad||'';
+  document.getElementById('a-tramo1').value    = a.tramo1||'';
+  document.getElementById('a-tramo2').value    = a.tramo2||'';
+  document.getElementById('a-eje1').value      = a.eje1||'';
+  document.getElementById('a-eje2').value      = a.eje2||'';
+  document.getElementById('a-cota1').value     = a.cota1||'';
+  document.getElementById('a-cota2').value     = a.cota2||'';
+  document.getElementById('a-obs').value       = a.obs||'';
+  // Actividad
+  const actSel = document.getElementById('a-act-sel');
+  const actOpts = [...actSel.options].map(o=>o.value);
+  if (a.actividad && actOpts.includes(a.actividad)) {
+    actSel.value = a.actividad;
+    document.getElementById('a-act-manual').style.display='none';
+  } else if (a.actividad) {
+    actSel.value = '__otro__';
+    document.getElementById('a-act-manual').style.display='block';
+    document.getElementById('a-act-manual').value = a.actividad;
+  } else {
+    actSel.value='';
+    document.getElementById('a-act-manual').style.display='none';
+  }
+  // Elemento
+  const elemSel = document.getElementById('a-elem-sel');
+  const elemOpts = [...elemSel.options].map(o=>o.value);
+  if (a.elemento && elemOpts.includes(a.elemento)) {
+    elemSel.value = a.elemento;
+    document.getElementById('a-elem-manual').style.display='none';
+  } else if (a.elemento) {
+    elemSel.value = '__otro__';
+    document.getElementById('a-elem-manual').style.display='block';
+    document.getElementById('a-elem-manual').value = a.elemento;
+  } else {
+    elemSel.value='';
+    document.getElementById('a-elem-manual').style.display='none';
+  }
+  // set cat chip
+  document.querySelectorAll('#cat-chips .chip').forEach(c=>{
+    c.classList.toggle('sel', c.textContent.trim()===a.categoria);
+  });
+  curCat = a.categoria;
+  calcHH();
+  openModal('modal-add-act');
+}
+
+function deleteActivity(id) {
+  if (!confirm('¿Eliminar esta actividad?')) return;
+  activities = activities.filter(a=>a.id!==id);
+  dbSet(DB.ACTIVITIES, activities);
+  renderActivitiesList();
+  toast('🗑️ Eliminada','var(--gray)');
+}
+
+function toggleActEstado(id) {
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  if (a.estado!=='terminada') { abrirTerminar(a); return; }
+  // Reabrir: la actividad continúa sin hora de término
+  a.estado = 'activa';
+  a.termino = '';
+  a.hh = hhActividad(a);
+  dbSet(DB.ACTIVITIES, activities);
+  renderActivitiesList();
+  autoEnviarPlataforma();
+}
+
+function abrirTerminar(a) {
+  const ahora = nowTime();
+  document.getElementById('terminar-act-id').value = a.id;
+  document.getElementById('terminar-info').innerHTML = '<b>'+(a.frente||'Actividad')+'</b>'+(a.inicio?'<br>Inicio: <b>'+a.inicio+'</b>':'');
+  // Propuesta: el término ya cargado si no es futuro; si no, la hora actual
+  document.getElementById('terminar-hora').value = (a.termino && hm2min(a.termino) <= hm2min(ahora)) ? a.termino : ahora;
+  openModal('modal-terminar');
+}
+
+function saveTerminar() {
+  const id = parseInt(document.getElementById('terminar-act-id').value);
+  const a = activities.find(x=>x.id===id);
+  const hora = document.getElementById('terminar-hora').value;
+  if (!a) return;
+  if (!hora) { toast('⚠️ Ingresa la hora de término','var(--gold)'); return; }
+  if (a.inicio && hm2min(hora) <= hm2min(a.inicio)) {
+    toast('⚠️ La hora de término ('+hora+') debe ser posterior al inicio ('+a.inicio+')','var(--gold)',6000); return;
+  }
+  if (hm2min(hora) > hm2min(finTurno())) {
+    toast('⚠️ La hora de término no puede ser posterior al fin del turno ('+finTurno()+')','var(--gold)',6000); return;
+  }
+  a.estado = 'terminada';
+  a.termino = hora;
+  a.hh = hhActividad(a);
+  dbSet(DB.ACTIVITIES, activities);
+  closeModal('modal-terminar');
+  renderActivitiesList();
+  toast('✅ Actividad terminada a las '+hora,'var(--green)');
+  autoEnviarPlataforma();
+}
+
+function openPausaModal(id) {
+  document.getElementById('pausa-act-id').value = id;
+  document.getElementById('pausa-hora').value   = nowTime();
+  document.getElementById('pausa-desc').value   = '';
+  document.querySelectorAll('#pausa-chips .chip').forEach((c,i)=>c.classList.toggle('sel',i===0));
+  curPausa = 'Espera material';
+  openModal('modal-pausa');
+}
+
+function savePausa() {
+  const id   = parseInt(document.getElementById('pausa-act-id').value);
+  const hora  = document.getElementById('pausa-hora').value;
+  const desc  = document.getElementById('pausa-desc').value.trim();
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  if (!a.pausas) a.pausas = [];
+  a.pausas.push({ hora, causa: curPausa, desc });
+  a.estado = 'pausada';
+  dbSet(DB.ACTIVITIES, activities);
+  closeModal('modal-pausa');
+  renderActivitiesList();
+  toast('⏸️ Pausa registrada','var(--orange)');
+}
+
+function reanudarAct(id) {
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  const ult = (a.pausas||[])[ (a.pausas||[]).length-1 ];
+  document.getElementById('reanudar-act-id').value = id;
+  document.getElementById('reanudar-info').innerHTML = '<b>'+a.frente+'</b>'+(ult?'<br>En pausa desde las <b>'+ult.hora+'</b> ('+ult.causa+')':'');
+  document.getElementById('reanudar-hora').value = nowTime();
+  openModal('modal-reanudar');
+}
+
+function saveReanudar() {
+  const id   = parseInt(document.getElementById('reanudar-act-id').value);
+  const hora = document.getElementById('reanudar-hora').value;
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  if (!hora) { toast('⚠️ Indica la hora de reanudación','var(--gold)'); return; }
+  const ult = (a.pausas||[])[ (a.pausas||[]).length-1 ];
+  if (ult && hm2min(hora) < hm2min(ult.hora)) { toast('⚠️ La hora debe ser posterior al inicio de la pausa ('+ult.hora+')','var(--gold)'); return; }
+  if (ult) ult.fin = hora;
+  a.estado = 'activa';
+  dbSet(DB.ACTIVITIES, activities);
+  closeModal('modal-reanudar');
+  renderActivitiesList();
+  toast('▶️ Actividad reanudada a las '+hora,'var(--blue2)');
+  autoEnviarPlataforma();
+}
+
+function avancePct(a) {
+  if (!a.planCant||!a.realCant) return null;
+  return Math.round((a.realCant/a.planCant)*100);
+}
+
+function renderActivitiesList() {
+  recalcularHH();
+  renderHHBalance();
+  const el = document.getElementById('activities-list');
+  if (!activities.length) {
+    el.innerHTML=`<div class="empty-state"><div class="ei">🔨</div><div class="et">Sin actividades registradas</div></div>`;
+    return;
+  }
+  let html='';
+  activities.forEach(a=>{
+    const pct = avancePct(a);
+    const stClass = a.estado==='pausada'?'paused':a.estado==='terminada'?'done':'';
+    const stIcon  = a.estado==='pausada'?'⏸️':a.estado==='terminada'?'✅':'🔵';
+    const barColor= pct>=100?'#22C55E':pct>=50?'#F0A500':'#2481F0';
+    html+=`<div class="act-card ${stClass}">
+      <div class="act-header">
+        <div style="flex:1">
+          <div class="act-title">${stIcon} ${a.frente}</div>
+          <div class="act-sub">${a.desc}</div>
+          <div class="act-badges">
+            <span class="badge b-gray">${a.categoria}</span>
+            ${a.inicio?`<span class="badge b-blue">⏰ ${rangoHorario(a.inicio,a.termino)}</span>`:''}
+            ${nActual(a)||a.ntrab?`<span class="badge b-blue">👷 ${nActual(a)}</span>`:''}
+            ${a.hh?`<span class="badge b-hh">⏱ ${a.hh} HH</span>`:''}
+            ${a.planCant?`<span class="badge b-gray">Plan: ${a.planCant} ${a.unidad}</span>`:''}
+            ${a.realCant?`<span class="badge b-green">Real: ${a.realCant} ${a.unidad}</span>`:''}
+            ${pct!==null?`<span class="badge ${pct>=100?'b-green':pct>=50?'b-hh':'b-red'}">${pct}%</span>`:''}
+            ${a.pausas&&a.pausas.length?`<span class="badge b-orange">⏸ ${a.pausas.length} pausa${a.pausas.length>1?'s':''}</span>`:''}
+          </div>
+          ${txtTramos(a)?`<div style="font-size:10.5px;color:var(--blue2);margin-top:4px">👥 ${txtTramos(a)}</div>`:''}
+          ${a.obs?`<div style="font-size:11px;color:var(--gray);margin-top:4px">💬 ${a.obs}</div>`:''}
+          ${pct!==null?`<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(pct,100)}%;background:${barColor}"></div></div>`:''}
+          ${a.pausas&&a.pausas.length?`<div style="font-size:10px;color:var(--orange);margin-top:4px">${a.pausas.map(p=>`⏸ ${p.hora}${p.fin?'–'+p.fin:''} ${p.causa}${p.desc?' – '+p.desc:''}`).join(' | ')}</div>`:''}
+        </div>
+      </div>
+      <div class="act-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editActivity(${a.id})">✏️ Editar</button>
+        ${a.estado==='pausada'
+          ?`<button class="btn btn-blue btn-sm" onclick="reanudarAct(${a.id})">▶️ Reanudar</button>`
+          :a.estado!=='terminada'
+            ?`<button class="btn btn-orange btn-sm" onclick="openPausaModal(${a.id})">⏸️ Pausa</button>`:''}
+        ${a.estado!=='terminada'&&nActual(a)>0?`<button class="btn btn-blue btn-sm" onclick="openMoverModal(${a.id})">👥 Mover</button>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="toggleActEstado(${a.id})">${a.estado==='terminada'?'↩️ Reabrir':'✅ Terminar'}</button>
+        <button class="btn btn-red btn-sm" onclick="deleteActivity(${a.id})">🗑️</button>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+// Trunca o rellena un texto a un ancho fijo de caracteres (para alinear columnas monoespaciadas)
+function pad(str, len) {
+  str = String(str==null?'':str);
+  if (str.length > len) return str.slice(0, len-1)+'…';
+  return str + ' '.repeat(len - str.length);
+}
+function padNum(str, len) {
+  str = String(str==null?'':str);
+  if (str.length > len) return str.slice(0, len);
+  return ' '.repeat(len - str.length) + str;
+}
+
+// Reporte en formato tabla monoespaciada — se ve alineado en columnas reales en WhatsApp
+function generarReporteTabla(c, d, fecha, pres, hhTrab, hhActs, totalHH) {
+  let t = `📋 *REPORTE DIARIO*\n`;
+  t += `${fecha}\n`;
+  t += `${c.proyecto||'—'} · Cuadrilla ${c.cuadrilla||'—'}\n\n`;
+
+  t += '```\n';
+  t += `Capataz: ${c.capataz||'—'}\n`;
+  t += `Turno..: ${c.turno||'07:00 a 19:00'}\n`;
+  t += `Clima..: ${curClima}\n`;
+  t += `Personal: ${pres.length}/${roster.length}  HH: ${hhTrab}\n`;
+  t += '\n';
+
+  if (activities.length) {
+    t += pad('# Frente',15) + ' ' + pad('Categ.',10) + ' ' + padNum('HH',5) + ' ' + padNum('%',4) + '\n';
+    t += '-'.repeat(38) + '\n';
+    activities.forEach((a,i) => {
+      const pct = avancePct(a);
+      const pctStr = pct!==null ? pct+'%' : '—';
+      t += pad((i+1)+' '+a.frente, 15) + ' ' + pad(a.categoria,10) + ' ' + padNum(a.hh||0,5) + ' ' + padNum(pctStr,4) + '\n';
+    });
+    t += '-'.repeat(38) + '\n';
+    t += pad('TOTAL ACTIVIDADES',27) + padNum(hhActs,5) + '\n';
+  } else {
+    t += '(Sin actividades registradas)\n';
+  }
+  t += '\n';
+  t += `TOTAL HH JORNADA: ${totalHH} HH\n`;
+  t += '```\n';
+
+  if (d.obs) t += `📝 ${d.obs}\n`;
+  t += `📲 ObrasReport · ${new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})}`;
+
+  return t;
+}
+
+// ══ REPORT ══
+let formatoReporte = 'detallado'; // APK: solo texto // 'detallado' | 'imagen'
+
+function selFormato(el, fmt) {
+  document.querySelectorAll('#fmt-chips .chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  formatoReporte = fmt;
+  // vista previa reporte eliminada
+  // vista previa reporte eliminada
+  const bImg = document.getElementById('btn-descargar-img'); if (bImg) bImg.style.display = fmt==='imagen' ? 'flex' : 'none';
+  generateReport();
+}
+
+function generateReport() {
+  const c = cfgPerm;
+  const d = cfgDay;
+  const fecha = d.fecha
+    ? fechaSimple(new Date(d.fecha+'T12:00'))
+    : fechaSimple(new Date());
+
+  const pres   = roster.filter(w=>(daily[w.id]||{}).estado==='Presente');
+  const otros  = roster.filter(w=>(daily[w.id]||{}).estado!=='Presente');
+  const hhTrab = pres.reduce((s,w)=>s+hhDe(w),0);
+  recalcularHH();
+  const hhActs = round1(activities.reduce((s,a)=>s+(a.hh||0),0));
+  const totalHH= Math.max(hhTrab,hhActs);
+
+  document.getElementById('rpt-acts').textContent = activities.length;
+  document.getElementById('rpt-hh').textContent   = totalHH;
+  document.getElementById('rpt-pres').textContent = pres.length;
+
+  const DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const fCorta = (()=>{ const f=d.fecha||hoyISO(); const p=f.split('-'); const dd=new Date(f+'T12:00'); return DS[dd.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0]; })();
+  const turnoCorto = String(c.turno||'').replace(/\s*\d{1,2}:\d{2}.*$/,'').trim() || 'Turno';
+  const rango = (x,y)=> x&&y ? x+'–'+y : (x||y||'');
+
+  let t='';
+  t+=`📋 *REPORTE DIARIO · ${c.cuadrilla||'—'}*\n`;
+  t+=`${fCorta} · ${turnoCorto} · Clima: ${d.clima||curClima||'—'}\n`;
+  t+=`Capataz: ${c.capataz||'—'} · ${c.disciplina||'—'}\n`;
+  t+=`Personal: ${pres.length}/${roster.length} · ${hhTrab} HH\n`;
+
+  t+=`\n🔨 *ACTIVIDADES (${activities.length})*\n`;
+  if(activities.length){
+    activities.forEach((a,i)=>{
+      const pct = avancePct(a);
+      const ico = a.estado==='terminada'?'✅':a.estado==='pausada'?'⏸️':'🔵';
+      const T = tramosDe(a);
+      const pers = T.length>1 ? T.map(x=>x.n).join('→')+' trab.' : (nActual(a)||a.ntrab||0)+' trab.';
+      t+=`\n*${i+1}. ${a.frente}* ${ico}\n`;
+      if(a.actividad||a.elemento) t+=[a.actividad,a.elemento].filter(Boolean).join(' · ')+'\n';
+      if(a.desc) t+=`${a.desc}\n`;
+      t+=[a.inicio ? (a.inicio+'–'+(a.termino||'en curso')) : '', pers, (a.hh||0)+' HH'].filter(Boolean).join(' · ')+'\n';
+      const ubic=[];
+      const tr=rango(a.tramo1,a.tramo2), ej=rango(a.eje1,a.eje2), co=rango(a.cota1,a.cota2);
+      if(tr) ubic.push('Tramo '+tr); if(ej) ubic.push('Eje '+ej); if(co) ubic.push('Cota '+co);
+      let av='';
+      if(a.planCant&&a.realCant) av=`Avance ${a.realCant}/${a.planCant} ${a.unidad} (${pct}%)`;
+      else if(a.planCant) av=`Planificado ${a.planCant} ${a.unidad}`;
+      if(av && ubic.length<=1) t+=[av].concat(ubic).join(' · ')+'\n';
+      else { if(av) t+=av+'\n'; if(ubic.length) t+=ubic.join(' · ')+'\n'; }
+      if(a.pausas&&a.pausas.length) t+='Pausa: '+a.pausas.map(p=>`${p.hora}${p.fin?'–'+p.fin:''} ${p.causa}`).join(' | ')+'\n';
+      if(a.obs) t+=`Obs: ${a.obs}\n`;
+    });
+  } else {
+    t+=`(Sin actividades registradas)\n`;
+  }
+  if(d.obs) t+=`\n📝 *Observaciones:* ${d.obs}\n`;
+  { const B = calcularBalanceHH();
+    const est = B.tipo==='ok' ? '✅' : B.tipo==='faltan' ? '⚠️ faltan '+B.diff : '⚠️ exceso '+Math.abs(B.diff);
+    t+=`\n⏱ *HH:* ${B.efect} efectivas · ${B.hhAsig} asignadas ${est}`; }
+
+  // vista previa eliminada
+  window._report = t;
+  window._reportData = { c, d, fecha, pres, otros, hhTrab, hhActs, totalHH, roster, daily, activities };
+
+  if (formatoReporte === 'imagen') {
+    dibujarReporteImagen(window._reportData);
+  }
+}
+
+function sendWhatsApp() {
+  generateReport();
+  copiarTexto(window._report||'');
+}
+function copyReport() {
+  generateReport();
+  const txt=window._report||'';
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('📋 Copiado'));}
+  else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('📋 Copiado');}
+}
+
+// ══════════════════════════════════════════════════════════════════
+// GENERACIÓN DE IMAGEN — Tarjeta tipo "story" del reporte diario
+// ══════════════════════════════════════════════════════════════════
+const PALETA = {
+  navy:   '#0B1623',
+  navy2:  '#162032',
+  navy3:  '#1E2D42',
+  blue2:  '#2481F0',
+  gold:   '#F0A500',
+  gold2:  '#FFB82E',
+  green:  '#22C55E',
+  red:    '#EF4444',
+  orange: '#F97316',
+  gray:   '#94A3B8',
+  light:  '#CBD5E1',
+  white:  '#F1F5F9',
+  border: 'rgba(100,140,200,0.25)',
+};
+
+function wrapText(ctx, text, maxWidth) {
+  const words = String(text).split(' ');
+  const lines = [];
+  let line = '';
+  words.forEach(w => {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function dibujarReporteImagen(data) {
+  const { c, d, fecha, pres, otros, hhTrab, hhActs, totalHH, activities } = data;
+  const canvas = document.getElementById('report-canvas');
+  const W = 720;
+  // Altura dinámica según cantidad de actividades
+  const baseH = 480;
+  const perActBase = 110;
+  const perActConBarra = 150;
+  const alturaActividades = activities.reduce((s,a) => {
+    let h = (a.planCant && a.realCant) ? perActConBarra : perActBase;
+    if (a.obs) h += 30; // espacio extra para observaciones
+    return s + h;
+  }, 0);
+  const H = baseH + alturaActividades + (d.obs ? 80 : 0) + 60;
+
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // ── Fondo
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0, PALETA.navy);
+  grad.addColorStop(1, '#0E1B2C');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,W,H);
+
+  let y = 0;
+
+  // ── HEADER
+  const headerGrad = ctx.createLinearGradient(0,0,W,0);
+  headerGrad.addColorStop(0, PALETA.navy2);
+  headerGrad.addColorStop(1, '#1A2B4A');
+  ctx.fillStyle = headerGrad;
+  ctx.fillRect(0,0,W,120);
+  ctx.fillStyle = PALETA.gold;
+  ctx.fillRect(0,116,W,4);
+
+  ctx.fillStyle = PALETA.white;
+  ctx.font = '700 30px Arial';
+  ctx.fillText('📋 REPORTE DIARIO DE OBRA', 28, 50);
+  ctx.fillStyle = PALETA.gray;
+  ctx.font = '400 18px Arial';
+  ctx.fillText(fecha, 28, 80);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = PALETA.gold;
+  ctx.font = '700 22px Arial';
+  ctx.fillText(c.cuadrilla||'—', W-28, 65);
+  ctx.textAlign = 'left';
+
+  y = 150;
+
+  // ── INFO PROYECTO
+  ctx.fillStyle = PALETA.white;
+  ctx.font = '700 22px Arial';
+  ctx.fillText('🏗️ ' + (c.proyecto||'—'), 28, y);
+  y += 32;
+  ctx.font = '400 16px Arial';
+  ctx.fillStyle = PALETA.gray;
+  ctx.fillText('🦺 Capataz: ' + (c.capataz||'—'), 28, y);
+  y += 26;
+  ctx.fillText('⏰ Turno: ' + (c.turno||'07:00 a 19:00') + '   ☁️ ' + curClima, 28, y);
+  y += 36;
+
+  // ── STATS ROW (3 tarjetas)
+  const statW = (W - 56 - 24) / 3;
+  const stats = [
+    { label: 'PRESENTES', val: pres.length+'/'+roster.length, color: PALETA.green },
+    { label: 'HH TOTAL',  val: totalHH,                        color: PALETA.gold },
+    { label: 'ACTIVID.',  val: activities.length,               color: PALETA.blue2 },
+  ];
+  stats.forEach((s,i) => {
+    const sx = 28 + i*(statW+12);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    roundRect(ctx, sx, y, statW, 80, 10);
+    ctx.fill();
+    ctx.strokeStyle = PALETA.border;
+    ctx.lineWidth = 1;
+    roundRect(ctx, sx, y, statW, 80, 10);
+    ctx.stroke();
+
+    ctx.fillStyle = s.color;
+    ctx.font = '700 32px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(s.val), sx+statW/2, y+45);
+    ctx.fillStyle = PALETA.gray;
+    ctx.font = '700 11px Arial';
+    ctx.fillText(s.label, sx+statW/2, y+68);
+    ctx.textAlign = 'left';
+  });
+  y += 110;
+
+  // ── DIVIDER
+  ctx.strokeStyle = PALETA.border;
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(28,y); ctx.lineTo(W-28,y); ctx.stroke();
+  y += 36;
+
+  // ── ACTIVIDADES
+  ctx.fillStyle = PALETA.gold;
+  ctx.font = '700 20px Arial';
+  ctx.fillText('🔨 ACTIVIDADES (' + activities.length + ')', 28, y);
+  y += 30;
+
+  if (!activities.length) {
+    ctx.fillStyle = PALETA.gray;
+    ctx.font = '400 16px Arial';
+    ctx.fillText('Sin actividades registradas', 28, y);
+    y += 30;
+  }
+
+  activities.forEach((a,i) => {
+    const pct = avancePct(a);
+    const tieneBarra = a.planCant && a.realCant;
+    const alturaCard = (tieneBarra ? perActConBarra : perActBase) - 14;
+    const cardY = y;
+
+    // Card de fondo
+    let borderColor = PALETA.blue2;
+    if (a.estado === 'terminada') borderColor = PALETA.green;
+    else if (a.estado === 'pausada') borderColor = PALETA.orange;
+
+    ctx.fillStyle = 'rgba(255,255,255,0.035)';
+    roundRect(ctx, 28, cardY, W-56, alturaCard, 10);
+    ctx.fill();
+    ctx.fillStyle = borderColor;
+    roundRect(ctx, 28, cardY, 5, alturaCard, 3);
+    ctx.fill();
+
+    let ty = cardY + 26;
+    ctx.fillStyle = PALETA.white;
+    ctx.font = '700 17px Arial';
+    ctx.fillText('📍 ' + ((i+1)+'. '+a.frente), 48, ty);
+
+    // Estado badge
+    const estLbl = a.estado==='terminada' ? '✅ Terminada' : a.estado==='pausada' ? '⏸️ Pausada' : '🔵 En curso';
+    ctx.font = '600 13px Arial';
+    ctx.fillStyle = borderColor;
+    ctx.textAlign = 'right';
+    ctx.fillText(estLbl, W-44, ty);
+    ctx.textAlign = 'left';
+
+    ty += 24;
+    ctx.font = '400 14px Arial';
+    ctx.fillStyle = PALETA.light;
+    const descLines = wrapText(ctx, a.desc, W-100);
+    descLines.slice(0,2).forEach(line => { ctx.fillText(line, 48, ty); ty += 19; });
+
+    ty += 6;
+    ctx.font = '600 13px Arial';
+    ctx.fillStyle = PALETA.gray;
+    let infoLine = a.categoria;
+    if (a.inicio) infoLine += '  ·  ⏰ ' + rangoHorario(a.inicio, a.termino);
+    if (a.hh) infoLine += '  ·  ⏱ ' + a.hh + ' HH';
+    ctx.fillText(infoLine, 48, ty);
+
+    // Barra de avance si aplica — con su propia línea de texto debajo, sin superponer
+    if (tieneBarra) {
+      ty += 22;
+      const barW = W - 100;
+      const barX = 48;
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      roundRect(ctx, barX, ty, barW, 9, 4);
+      ctx.fill();
+      const fillW = Math.min((pct/100)*barW, barW);
+      ctx.fillStyle = pct>=100 ? PALETA.green : pct>=50 ? PALETA.gold : PALETA.blue2;
+      roundRect(ctx, barX, ty, fillW, 9, 4);
+      ctx.fill();
+
+      ty += 24;
+      ctx.font = '700 13px Arial';
+      ctx.fillStyle = PALETA.gold2;
+      ctx.textAlign = 'right';
+      ctx.fillText(a.realCant+'/'+a.planCant+' '+a.unidad+'  ('+pct+'%)', W-44, ty);
+      ctx.textAlign = 'left';
+    }
+
+    // Observaciones de la actividad en el canvas
+    if (a.obs) {
+      ty += 10;
+      ctx.font = '400 12px Arial';
+      ctx.fillStyle = PALETA.gray;
+      const obsActLines = wrapText(ctx, '💬 ' + a.obs, W-100);
+      obsActLines.slice(0,2).forEach(line => { ctx.fillText(line, 48, ty); ty += 16; });
+    }
+
+    y += (tieneBarra ? perActConBarra : perActBase);
+  });
+
+  // ── OBSERVACIONES GENERALES
+  if (d.obs) {
+    ctx.strokeStyle = PALETA.border;
+    ctx.beginPath(); ctx.moveTo(28,y); ctx.lineTo(W-28,y); ctx.stroke();
+    y += 26;
+    ctx.fillStyle = PALETA.gold;
+    ctx.font = '700 16px Arial';
+    ctx.fillText('📝 Observaciones', 28, y);
+    y += 22;
+    ctx.fillStyle = PALETA.light;
+    ctx.font = '400 14px Arial';
+    const obsLines = wrapText(ctx, d.obs, W-56);
+    obsLines.forEach(line => { ctx.fillText(line, 28, y); y += 19; });
+  }
+
+  // ── FOOTER
+  y = H - 36;
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  ctx.fillRect(0, H-50, W, 50);
+  ctx.fillStyle = PALETA.gray;
+  ctx.font = '400 13px Arial';
+  ctx.fillText('📲 ObrasReport  ·  ' + new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}), 28, y);
+
+  // Renderizar como imagen visible
+  const dataUrl = canvas.toDataURL('image/png');
+  // vista previa eliminada
+  window._reportImageDataUrl = dataUrl;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y,   x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x,   y+h, r);
+  ctx.arcTo(x,   y+h, x,   y,   r);
+  ctx.arcTo(x,   y,   x+w, y,   r);
+  ctx.closePath();
+}
+
+function descargarImagenReporte() {
+  if (!window._reportImageDataUrl) { generateReport(); }
+  setTimeout(() => {
+    if (!window._reportImageDataUrl) { toast('⚠️ Genera el reporte primero','var(--gold)'); return; }
+    const a = document.createElement('a');
+    a.href = window._reportImageDataUrl;
+    const fecha = cfgDay.fecha || new Date().toISOString().split('T')[0];
+    a.download = 'ObrasReport_' + fecha + '_' + (cfgPerm.cuadrilla||'').replace(/\s+/g,'_') + '.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('⬇️ Imagen descargada — ábrela y compártela por WhatsApp','var(--green)');
+  }, 150);
+}
+
+// Comparte la imagen directo a WhatsApp usando la Web Share API nativa de Android.
+// Si el navegador no soporta compartir archivos, hace fallback a descargar.
+async function compartirImagenWhatsApp() {
+  if (!window._reportImageDataUrl) { toast('⚠️ Genera el reporte primero','var(--gold)'); return; }
+  try {
+    const res = await fetch(window._reportImageDataUrl);
+    const blob = await res.blob();
+    const fecha = cfgDay.fecha || new Date().toISOString().split('T')[0];
+    const file = new File([blob], 'ObrasReport_'+fecha+'.png', { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: 'Reporte Diario de Obras',
+        text: '📋 Reporte ' + fecha,
+      });
+      toast('✅ Compartido','var(--green)');
+    } else {
+      // Fallback: el navegador no soporta compartir imágenes — se descarga para que el usuario la adjunte manualmente
+      descargarImagenReporte();
+      toast('📲 Imagen descargada. Ábrela en Galería y compártela por WhatsApp','var(--blue2)');
+    }
+  } catch(e) {
+    toast('⚠️ No se pudo compartir — descargando imagen','var(--gold)');
+    descargarImagenReporte();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// IMAGEN DE ASISTENCIA — Tarjeta tipo "story" del control de asistencia
+// ══════════════════════════════════════════════════════════════════
+function dibujarAsistenciaImagen(data) {
+  const { c, fecha, pres, otros, totalHH } = data;
+  const canvas = document.getElementById('asis-canvas');
+  const W = 720;
+  const baseH = 280;
+  const perPersona = 46;
+  const H = baseH + pres.length*perPersona + (otros.length ? 60 + otros.length*38 : 0) + 100;
+
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0, PALETA.navy);
+  grad.addColorStop(1, '#0E1B2C');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,W,H);
+
+  let y = 0;
+
+  // ── HEADER
+  const headerGrad = ctx.createLinearGradient(0,0,W,0);
+  headerGrad.addColorStop(0, PALETA.navy2);
+  headerGrad.addColorStop(1, '#1A2B4A');
+  ctx.fillStyle = headerGrad;
+  ctx.fillRect(0,0,W,110);
+  ctx.fillStyle = PALETA.green;
+  ctx.fillRect(0,106,W,4);
+
+  ctx.fillStyle = PALETA.white;
+  ctx.font = '700 28px Arial';
+  ctx.fillText('✅ CONTROL DE ASISTENCIA', 28, 46);
+  ctx.fillStyle = PALETA.gray;
+  ctx.font = '400 17px Arial';
+  ctx.fillText(fecha, 28, 74);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = PALETA.gold;
+  ctx.font = '700 22px Arial';
+  ctx.fillText(c.cuadrilla||'—', W-28, 58);
+  ctx.textAlign = 'left';
+
+  y = 140;
+
+  ctx.fillStyle = PALETA.white;
+  ctx.font = '700 20px Arial';
+  ctx.fillText('🏗️ ' + (c.proyecto||'—'), 28, y);
+  y += 28;
+  ctx.font = '400 15px Arial';
+  ctx.fillStyle = PALETA.gray;
+  ctx.fillText('🦺 ' + (c.capataz||'—') + '   ⏰ ' + (cfgPerm.turno||'07:00 a 19:00'), 28, y);
+  y += 36;
+
+  // ── STATS ROW
+  const statW = (W - 56 - 24) / 3;
+  const stats = [
+    { label: 'PRESENTES', val: pres.length, color: PALETA.green },
+    { label: 'AUSENTES',  val: otros.length, color: PALETA.red },
+    { label: 'HH TOTAL',  val: totalHH,      color: PALETA.gold },
+  ];
+  stats.forEach((s,i) => {
+    const sx = 28 + i*(statW+12);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    roundRect(ctx, sx, y, statW, 76, 10);
+    ctx.fill();
+    ctx.strokeStyle = PALETA.border;
+    ctx.lineWidth = 1;
+    roundRect(ctx, sx, y, statW, 76, 10);
+    ctx.stroke();
+
+    ctx.fillStyle = s.color;
+    ctx.font = '700 30px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(s.val), sx+statW/2, y+42);
+    ctx.fillStyle = PALETA.gray;
+    ctx.font = '700 11px Arial';
+    ctx.fillText(s.label, sx+statW/2, y+64);
+    ctx.textAlign = 'left';
+  });
+  y += 100;
+
+  ctx.strokeStyle = PALETA.border;
+  ctx.beginPath(); ctx.moveTo(28,y); ctx.lineTo(W-28,y); ctx.stroke();
+  y += 30;
+
+  // ── PRESENTES
+  ctx.fillStyle = PALETA.green;
+  ctx.font = '700 18px Arial';
+  ctx.fillText('✅ PRESENTES (' + pres.length + ')', 28, y);
+  y += 14;
+
+  pres.forEach((w,i) => {
+    const rowY = y + 18 + i*perPersona;
+    const hh = hhDe(w);
+
+    ctx.fillStyle = i%2===0 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.015)';
+    roundRect(ctx, 28, rowY-22, W-56, 38, 8);
+    ctx.fill();
+
+    ctx.fillStyle = PALETA.white;
+    ctx.font = '600 15px Arial';
+    ctx.fillText((i+1)+'. '+w.nombre, 44, rowY);
+
+    ctx.fillStyle = PALETA.gray;
+    ctx.font = '400 13px Arial';
+    ctx.fillText(w.cargo, 44, rowY+16);
+
+    ctx.fillStyle = PALETA.gold2;
+    ctx.font = '700 15px Arial';
+    ctx.textAlign = 'right';
+    ctx.fillText(hh+' HH', W-44, rowY+4);
+    ctx.textAlign = 'left';
+  });
+  y += pres.length*perPersona + 20;
+
+  // ── AUSENTES / PERMISOS
+  if (otros.length) {
+    ctx.strokeStyle = PALETA.border;
+    ctx.beginPath(); ctx.moveTo(28,y); ctx.lineTo(W-28,y); ctx.stroke();
+    y += 30;
+
+    ctx.fillStyle = PALETA.orange;
+    ctx.font = '700 18px Arial';
+    ctx.fillText('⚠️ AUSENCIAS / PERMISOS (' + otros.length + ')', 28, y);
+    y += 14;
+
+    otros.forEach((w,i) => {
+      const rowY = y + 16 + i*38;
+      const d = daily[w.id] || {};
+      const estColor = d.estado==='Ausente' ? PALETA.red : d.estado==='Licencia' ? PALETA.gray : d.estado==='Vacaciones' ? PALETA.blue2 : PALETA.orange;
+
+      ctx.fillStyle = i%2===0 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.015)';
+      roundRect(ctx, 28, rowY-20, W-56, 32, 8);
+      ctx.fill();
+
+      ctx.fillStyle = PALETA.white;
+      ctx.font = '500 14px Arial';
+      ctx.fillText(w.nombre, 44, rowY);
+
+      ctx.fillStyle = estColor;
+      ctx.font = '700 13px Arial';
+      ctx.textAlign = 'right';
+      ctx.fillText((EICONS[d.estado]||'') + ' ' + (d.estado||''), W-44, rowY);
+      ctx.textAlign = 'left';
+    });
+    y += otros.length*38 + 10;
+  }
+
+  // ── FOOTER
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  ctx.fillRect(0, H-50, W, 50);
+  ctx.fillStyle = PALETA.gray;
+  ctx.font = '400 13px Arial';
+  ctx.fillText('📲 ObrasReport  ·  ' + new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}), 28, H-20);
+
+  const dataUrl = canvas.toDataURL('image/png');
+  // vista previa eliminada
+  window._asisImageDataUrl = dataUrl;
+}
+
+async function compartirImagenAsistenciaWhatsApp() {
+  if (!window._asisImageDataUrl) { toast('⚠️ Genera la asistencia primero','var(--gold)'); return; }
+  try {
+    const res = await fetch(window._asisImageDataUrl);
+    const blob = await res.blob();
+    const fecha = cfgDay.fecha || new Date().toISOString().split('T')[0];
+    const file = new File([blob], 'Asistencia_'+fecha+'.png', { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: 'Control de Asistencia',
+        text: '✅ Asistencia ' + fecha,
+      });
+      toast('✅ Compartido','var(--green)');
+    } else {
+      const a = document.createElement('a');
+      a.href = window._asisImageDataUrl;
+      a.download = 'Asistencia_'+fecha+'.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast('📲 Imagen descargada. Ábrela en Galería y compártela por WhatsApp','var(--blue2)');
+    }
+  } catch(e) {
+    toast('⚠️ No se pudo compartir la imagen','var(--gold)');
+  }
+}
+
+function toggleDisc(el) { el.classList.toggle('sel'); }
+
+function testConexion() {
+  toast('🔄 Probando conexión...','var(--blue2)');
+  verificarConexion(function(ok){
+    toast(ok ? '✅ Conectado a la Plataforma Madre' : '❌ Sin conexión con la Plataforma Madre', ok ? 'var(--green)' : 'var(--red)');
+  });
+}
+
+function sendReport() { enviarAPlataforma(payloadActual(), '✅ Reporte enviado correctamente'); }
+
+function validarAntesDeEnviar() {
+  recalcularHH();
+  const prob = [];
+  const pres = presentesHoy();
+  if (!pres) prob.push('No hay trabajadores marcados como <b>Presentes</b>.');
+  if (!activities.length) prob.push('No hay actividades registradas.');
+  const sinT = activities.filter(a=>!(nActual(a)>0 || (a.ntrab||0)>0));
+  if (sinT.length) prob.push(sinT.length+' actividad(es) sin N° de trabajadores: <b>'+sinT.map(a=>a.frente).join(', ')+'</b>.');
+  // La superposición por hora ya no bloquea (trabajo dinámico); el control es el balance total de HH.
+  const B = calcularBalanceHH();
+  if (activities.length && B.tipo==='faltan') prob.push('Faltan <b>'+B.diff+' HH</b> por asignar (efectivas '+B.efect+' · asignadas '+B.hhAsig+').');
+  if (activities.length && B.tipo==='exceso') prob.push('Exceso de <b>'+Math.abs(B.diff)+' HH</b> asignadas (efectivas '+B.efect+' · asignadas '+B.hhAsig+').');
+  return prob;
+}
+
+function intentarEnviarReporte() {
+  const prob = validarAntesDeEnviar();
+  if (prob.length) {
+    document.getElementById('rectificar-lista').innerHTML = prob.map(p=>'<div style="background:rgba(239,68,68,.1);border-left:3px solid var(--red);border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:12.5px;line-height:1.45">'+p+'</div>').join('');
+    openModal('modal-rectificar');
+    return;
+  }
+  if (!jornadaConfirmadaHoy()) { abrirModalFecha('rep'); return; }
+  enviarTodo();
+}
+
+function enviarTodo() {
+  toast('▶️ Iniciando envío...', 'var(--blue2)');
+
+  try {
+    generateReport();
+  } catch (err) {
+    toast('❌ Error generando reporte: ' + err.message, 'var(--red)');
+    console.error('Error en generateReport:', err);
+    // No retornamos — igual intentamos enviar a la plataforma con lo que haya
+  }
+
+  // 1. WhatsApp — según formato elegido
+  try {
+    if (formatoReporte === 'imagen') {
+      setTimeout(() => {
+        try { compartirImagenWhatsApp(); }
+        catch(err) { toast('❌ Error compartiendo imagen: ' + err.message, 'var(--red)'); }
+      }, 250);
+    } else {
+      const txt = window._report || '';
+      if (txt) copiarTexto(txt);
+      else toast('⚠️ No se generó texto de reporte', 'var(--gold)');
+    }
+  } catch (err) {
+    toast('❌ Error en WhatsApp: ' + err.message, 'var(--red)');
+  }
+
+  // 2. Plataforma Madre (reporte completo con actividades) — independiente de lo anterior
+  try {
+    const payload = {
+      cfgPerm, cfgDay, roster,
+      daily: Object.fromEntries(Object.entries(daily).map(([k,v])=>[k,v])),
+      activities
+    };
+    enviarAPlataforma(payload, '✅ Enviado y guardado en Plataforma Madre');
+  } catch (err) {
+    toast('❌ Error armando datos para plataforma: ' + err.message, 'var(--red)');
+    console.error('Error en enviarTodo (plataforma):', err);
+  }
+}
+
+function resetDay() {
+  const _pend = envioPendiente();
+  if (_pend && !confirm('⚠️ Los datos del '+_pend.fecha.split('-').reverse().join('/')+' NO están confirmados en la Plataforma Madre.\n\nSi cierras el día ahora se perderán. Conéctate a internet y reenvía el reporte primero.\n\n¿Cerrar de todas formas?')) return;
+  if(!confirm('¿Cerrar jornada e iniciar nueva?\n✅ Se conserva: nómina y configuración del proyecto.\n🗑️ Se borra: actividades y asistencia del día.')) return;
+  // Cerrar automáticamente actividades que quedaron abiertas
+  const horaFin = '19:00';
+  activities.forEach(a => {
+    if (a.estado !== 'terminada') {
+      if (!a.termino) a.termino = horaFin;
+      // Recalcular HH con cierre automático (incluye cambios de personal)
+      a.hh = hhActividad(a);
+      a.estado = 'terminada';
+      a.autoCerrada = true;
+    }
+  });
+  dbSet(DB.ACTIVITIES, activities);
+  // Reset daily attendance to Presente + default HH
+  daily={};
+  roster.forEach(w=>{daily[w.id]={estado:'Presente',hh:w.hhDefault};});
+  activities=[];
+  cfgDay={...cfgDay, obs:'', fecha:hoyISO(), confirmado:''};
+  dbSet(DB.DAILY, daily);
+  dbSet(DB.ACTIVITIES, activities);
+  dbSet(DB.CONFIG_DAY, cfgDay);
+  limpiarPendiente();
+  document.getElementById('cfg-fecha').value=cfgDay.fecha;
+  document.getElementById('cfg-obs').value='';
+  renderDiaInfo();
+  renderAll();
+  // vista previa eliminada
+  toast('✅ Nueva jornada iniciada');
+}
+
+// ── Captura global de errores no manejados — para que ningún fallo sea silencioso
+window.addEventListener('error', (e) => {
+  try { toast('❌ Error: ' + (e.message || 'desconocido'), 'var(--red)'); } catch(_) {}
+});
+window.addEventListener('unhandledrejection', (e) => {
+  try { toast('❌ Error async: ' + (e.reason && e.reason.message ? e.reason.message : e.reason), 'var(--red)'); } catch(_) {}
+});
+
+// (Aviso de instalación eliminado: no aplica en la versión APK)
+</script>
+<script>
+// Instalación como app (iPhone / Android / PC) y funcionamiento sin señal
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>
